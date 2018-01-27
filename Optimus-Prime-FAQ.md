@@ -27,12 +27,12 @@ Of course if you want to manually perform these or other transformations you can
 
 ## 4) What other AutoML functionality does OP provide? 
 
-Look at the [AutoML Stages](AutoML-Stages) section of the Documentation for a complete list of the powerful AutoML estimators that OP provides. In a nutshell, they are Vectorizer for automatic feature engineering, SanityChecker for data cleaning and automatic feature selection, and ModelSelectors for different classes of problems for automatic model selection.
+Look at the [AutoML Stages](AutoML-Stages) section for a complete list of the powerful AutoML estimators that OP provides. In a nutshell, they are Vectorizer for automatic feature engineering, SanityChecker for data cleaning and automatic feature selection, and ModelSelectors for different classes of problems for automatic model selection.
 
-## 5) What imports do I need for OP helper functions on features, datasets, metadata, etc?
+## 5) What imports do I need for OP to work?
 
 ```scala
-// All the OP functionality: feature types, feature dsl, readers, aggregators etc.
+// All the OP functionality: feature types, feature builders, feature dsl, readers, aggregators etc.
 import com.salesforce.op._
 import com.salesforce.op.readers._
 import com.salesforce.op.features._
