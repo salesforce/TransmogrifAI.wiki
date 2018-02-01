@@ -14,7 +14,7 @@ alias op="java -cp `pwd`/cli/build/libs/\* com.salesforce.op.cli.CLI"
 ```
 Finally generate your Titanic model project (follow the instructions on screen):
 ```
-op gen --input `pwd`/test-data/PassengerData.csv \
+op gen --input `pwd`/test-data/PassengerDataAll.csv \
   --id passengerId --response survived \
   --schema `pwd`/test-data/PassengerDataAll.avsc Titanic
 ```  
@@ -25,7 +25,7 @@ If you run this command more than once, two important command line arguments wil
 
 e.g.
 ```
-op gen --input `pwd`/test-data/PassengerData.csv --id passengerId --response survived --schema `pwd`/test-data/PassengerDataAll.avsc --answers cli/passengers.answers Titanic --overwrite
+op gen --input `pwd`/test-data/PassengerDataAll.csv --id passengerId --response survived --schema `pwd`/test-data/PassengerDataAll.avsc --answers cli/passengers.answers Titanic --overwrite
 ```
 will do the generation without asking you anything.
 
@@ -57,8 +57,9 @@ object Titanic extends OpAppWithRunner with TitanicWorkflow {
 This app is generated as part of the template and can be run like this:
 
 ```bash
-cd <generated project folder> 
-./gradlew sparkSubmit -Dmain=com.salesforce.einstein.Titanic -Dargs="--run-type=train --model-location=/tmp/titanic-model --read-location Passenger=`pwd`/templates/simple/src/main/resources/PassengerData.csv"
+cd <generated project folder>
+./gradlew installDist
+./gradlew sparkSubmit -Dmain=com.salesforce.app.Titanic -Dargs="--run-type=train --model-location=/tmp/titanic-model --read-location Passenger=`pwd`/../test-data/PassengerDataAll.csv"
 ```
 
 
