@@ -14,18 +14,18 @@ alias op="java -cp `pwd`/cli/build/libs/\* com.salesforce.op.cli.CLI"
 ```
 Finally generate your Titanic model project (follow the instructions on screen):
 ```
-op gen --input `pwd`/templates/simple/src/main/resources/PassengerData.csv \
+op gen --input `pwd`/test-data/PassengerData.csv \
   --id passengerId --response survived \
-  --schema `pwd`/templates/simple/src/main/avro/Passenger.avsc Titanic
+  --schema `pwd`/test-data/PassengerDataAll.avsc Titanic
 ```  
 
 If you run this command more than once, two important command line arguments will be useful:
-- `-override` will allow to override an existing project; if not specified, the generator will fail
+- `--overwrite` will allow to overwrite an existing project; if not specified, the generator will fail
 - `--answers answers file` will provide answers to the questions that the generator asks.
 
 e.g.
 ```
-op gen --input templates/simple/src/main/resources/PassengerData.csv --id passengerId --response survived --schema utils/src/main/avro/PassengerCSV.avsc --answers cli/passengers.answers TitanicProj10112017 --override
+op gen --input `pwd`/test-data/PassengerData.csv --id passengerId --response survived --schema `pwd`/test-data/PassengerDataAll.avsc --answers cli/passengers.answers Titanic --overwrite
 ```
 will do the generation without asking you anything.
 
