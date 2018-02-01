@@ -57,7 +57,7 @@ object Titanic extends OpAppWithRunner with TitanicWorkflow {
 This app is generated as part of the template and can be run like this:
 
 ```bash
-cd <generated project folder>
+cd titanic
 ./gradlew installDist
 ./gradlew sparkSubmit -Dmain=com.salesforce.app.Titanic -Dargs="--run-type=train --model-location=/tmp/titanic-model --read-location Passenger=`pwd`/../test-data/PassengerDataAll.csv"
 ```
