@@ -6,7 +6,7 @@ Use Optimus Prime if you need a machine learning library to:
 * Rapidly train good quality machine learnt models with **minimal hand tuning**
 * Build modular, reusable, strongly typed machine learning workflows
 
-Optimus Prime is compatible with Spark 2.1.1 and Scala 2.11. 
+Optimus Prime is compatible with Spark 2.2.1 and Scala 2.11.
  
 ----
 

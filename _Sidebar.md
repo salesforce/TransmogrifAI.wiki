@@ -34,6 +34,7 @@
     * [Fitted Workflows](Documentation#fitted-workflows)
     * [Saving Workflows](Documentation#saving-workflows)
     * [Loading saved Workflows](Documentation#loading-saved-workflows)
+    * [Extracting ModelInsights from a Fitted Workflow](Documentation#extracting-modelinsights-from-a-fitted-workflow)
     * [Extracting a Particular Stage from a Fitted Workflow](Documentation#extracting-a-particular-stage-from-a-fitted-workflow)
     * [Adding new features to a fitted workflow](Documentation#adding-new-features-to-a-fitted-workflow)
   * [Metadata](Documentation#metadata)
