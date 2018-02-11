@@ -12,7 +12,7 @@
   * [SanityChecker](AutoML-Stages#sanitychecker)
   * [ModelSelectors](AutoML-Stages#modelselectors)
 * [Optimus Prime FAQ](Optimus-Prime-FAQ)
-* [Documentation](Documentation)
+* [Using OP](Documentation)
   * [Features](Documentation#features)
     * [Type Hierarchy and Automatic Feature Engineering](Documentation#type-hierarchy-and-automatic-feature-engineering)
     * [Feature Creation](Documentation#feature-creation)
