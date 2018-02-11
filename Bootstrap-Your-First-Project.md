@@ -8,7 +8,7 @@ As an illustration, let's generate a binary classification model with the Titani
 ```
 export GITHUB_API_TOKEN=<MY_TOKEN>
 ``` 
-### CLI
+### Quick Start
 Clone the Optimus Prime repo:
 ```bash
 git clone https://github.com/salesforce/op.git
