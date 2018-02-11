@@ -94,7 +94,7 @@ val pivotedSex = sex.pivot()
 
 // divide age into adult and child
 val ageGroup = age.map[PickList](_.value.map(v => if (v > 18) "adult" else 
-    "child").toSet[String].toPickList)
+    "child").toPickList)
 ```
 
 The above notation is short-hand for the following, more formulaic way of invoking Optimus Prime Stages:
