@@ -50,34 +50,34 @@ val survived = FeatureBuilder.RealNN[Passenger]
     .extract(_.survived.toRealNN).asResponse
 
 val pClass = FeatureBuilder.PickList[Passenger]
-    .extract(d => d.pClass.map(_.toString).toPickList).asPredictor
+    .extract(_.pClass.map(_.toString).toPickList).asPredictor
 
 val name = FeatureBuilder.Text[Passenger]
-    .extract(d => d.name.toText).asPredictor
+    .extract(_.name.toText).asPredictor
 
 val sex = FeatureBuilder.PickList[Passenger]
-    .extract(d => d.sex.map(_.toString).toPickList).asPredictor
+    .extract(_.sex.map(_.toString).toPickList).asPredictor
 
 val age = FeatureBuilder.RealNN[Passenger]
-    .extract(d => d.age.toRealNN).asPredictor
+    .extract(_.age.toRealNN).asPredictor
 
 val sibSp = FeatureBuilder.Integral[Passenger]
-    .extract(d => d.sibSp.toIntegral).asPredictor
+    .extract(_.sibSp.toIntegral).asPredictor
 
 val parCh = FeatureBuilder.Integral[Passenger]
-    .extract(d => d.parCh.toIntegral).asPredictor
+    .extract(_.parCh.toIntegral).asPredictor
 
 val ticket = FeatureBuilder.PickList[Passenger]
-    .extract(d => d.ticket.map(_.toString).toPickList).asPredictor
+    .extract(_.ticket.map(_.toString).toPickList).asPredictor
 
 val fare = FeatureBuilder.Real[Passenger]
-    .extract(d => d.fare.toReal).asPredictor
+    .extract(_.fare.toReal).asPredictor
 
 val cabin = FeatureBuilder.PickList[Passenger]
-    .extract(d => d.cabin.map(_.toString).toPickList).asPredictor
+    .extract(_.cabin.map(_.toString).toPickList).asPredictor
 
 val embarked = FeatureBuilder.PickList[Passenger]
-    .extract(d => d.embarked.map(_.toString).toPickList).asPredictor
+    .extract(_.embarked.map(_.toString).toPickList).asPredictor
 ```
 
 Now that the raw features have been defined, we go ahead and define how we would like to manipulate them via Stages ([Transformers](Documentation#transformers) and [Estimators](Documentation#estimators)). An Optimus Prime Stage takes one or more Features, and returns a new Feature. Optimus Prime provides numerous handy short cuts for specifying common feature manipulations. For basic arithmetic operations, you can just use “+”, “-”, “*” and “/”. In addition, shortcuts like “normalize”, “pivot” and “map” are also available.
