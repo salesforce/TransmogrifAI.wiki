@@ -1,6 +1,6 @@
 ### About
 
-Optimus Prime is an **AutoML** library written in Scala that runs on top of Spark. It was developed with a focus on enhancing machine learning **developer productivity** through **machine learning automation**, and an API that enforces **compile-time type-safety**, **modularity** and **reuse**. 
+Octopus Prime (aka Optimus Prime) is an **AutoML** library written in Scala that runs on top of Spark. It was developed with a focus on enhancing machine learning **developer productivity** through **machine learning automation**, and an API that enforces **compile-time type-safety**, **modularity** and **reuse**. 
 
 Use Optimus Prime if you need a machine learning library to:
 * Rapidly train good quality machine learnt models with **minimal hand tuning**
