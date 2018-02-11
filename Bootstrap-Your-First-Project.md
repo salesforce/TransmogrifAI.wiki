@@ -8,7 +8,7 @@ git clone https://github.com/salesforce/op.git
 
 Build the OP CLI by running:
 ```bash
-cd ./optimus-prime
+cd ./op
 ./gradlew cli:shadowJar
 alias op="java -cp `pwd`/cli/build/libs/\* com.salesforce.op.cli.CLI"
 ```
