@@ -1,6 +1,10 @@
 We provide a convenient way to bootstrap you first project with Optimus Prime using the OP CLI.
 As an illustration, let's generate a binary classification model with the Titanic passenger data.
+
 **Prerequisite**:
+Generate github API token here: https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line and then set it as an environment variable
+```export GITHUB_API_TOKEN=<MY_TOKEN>``` 
+
 Clone the Optimus Prime repo:
 ```bash
 git clone https://github.com/salesforce/op.git
