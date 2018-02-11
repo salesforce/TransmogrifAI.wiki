@@ -151,7 +151,7 @@ When we now call 'train' on this workflow, it automatically computes and execute
 
 ```scala
 // Fit the workflow to the data
-val fittedWorkflow: WorkflowModel = workflow.train()
+val fittedWorkflow = workflow.train()
 
 val evaluator = Evaluators.BinaryClassification()
    .setLabelCol(survived)
