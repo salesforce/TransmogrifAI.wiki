@@ -1,11 +1,6 @@
 Here we describe a very simple Optimus Prime workflow for predicting survivors in the often-cited Titanic dataset. The code for building and applying the Titanic model can be found here: [Titanic Code](https://github.com/salesforce/op/blob/master/helloworld/src/main/scala/com/salesforce/hw/OpTitanicSimple.scala), and the data can be found here: [Titanic Data](https://github.com/salesforce/op/blob/master/helloworld/src/main/resources/TitanicDataset/TitanicPassengersTrainData.csv).
 
-Let's break down what's happening. You can follow along with this example by downloading the latest OP jar found [here](https://github.com/salesforce/op/releases), opening up a spark-shell and executing the code directly in the spark-shell:
-
-```scala
-~/spark-2.1.1-bin-hadoop2.7/bin/spark-shell --jars optimus-prime-3.0.0-all.jar
-
-```
+Let's break down what's happening. Full version of the code is here: [Titanic Code](https://github.com/salesforce/op/blob/master/helloworld/src/main/scala/com/salesforce/hw/OpTitanicSimple.scala)
 
 The code starts off by describing the schema of the data via a case class:
 
