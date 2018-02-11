@@ -143,7 +143,7 @@ val trainDataReader = DataReaders.Simple.csvCase[Passenger](
       key = _.id.toString  // identifier for entity being modeled
 )   
 
-val workflow = new OpWorkflow().setResultFeatures(survived, prediction, rawPrediction, prob)
+val workflow = new OpWorkflow().setResultFeatures(survived, rawPrediction, prob, prediction)
   .setReader(trainDataReader)
 ```
 
