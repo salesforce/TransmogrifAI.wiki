@@ -1,8 +1,10 @@
 We provide a convenient way to bootstrap you first project with Optimus Prime using the OP CLI.
 As an illustration, let's generate a binary classification model with the Titanic passenger data.
 
-**Prerequisite**:
-Generate github API token here: [github api token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line) and then set it as an environment variable
+### Prerequisites
+* Java 1.8
+* Spark 2.2.1 (https://spark.apache.org/downloads.html)
+* Generate github API token here: [github api token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line) and then set it as an environment variable
 ```
 export GITHUB_API_TOKEN=<MY_TOKEN>
 ``` 
