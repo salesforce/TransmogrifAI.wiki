@@ -2,7 +2,7 @@
 * [Overview and Abstractions](Overview-and-Abstractions)
 * [Bootstrap Your First Project](Bootstrap-Your-First-Project)
 * Examples
-  * [Titanic](Example%3A-Titanic)
+  * [Titanic Binary Classification](Example%3A-Titanic)
   * [Iris MultiClass Classification](Iris-MultiClass-Classification)
   * [Aggregations and Joins](Example%3A-Time-Series-Aggregates-and-Joins)
   * [Conditional Aggregation](Example%3A-Conditional-Aggregation)
