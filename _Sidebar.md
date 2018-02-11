@@ -4,6 +4,7 @@
 * Examples
   * [Titanic Binary Classification](Example%3A-Titanic)
   * [Iris MultiClass Classification](Iris-MultiClass-Classification)
+  * [Boston Regression](Boston-Regression)
   * [Aggregations and Joins](Example%3A-Time-Series-Aggregates-and-Joins)
   * [Conditional Aggregation](Example%3A-Conditional-Aggregation)
 * [AutoML Stages](AutoML-Stages)
