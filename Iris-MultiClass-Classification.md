@@ -1,7 +1,7 @@
 The following code illustrates how OP can be used to do classify multiple classes over the Iris dataset.
 The code for this example can be found [here](https://github.com/salesforce/op/tree/master/helloworld/src/main/scala/com/salesforce/hw/iris), and the data over [here](https://github.com/salesforce/op/tree/master/helloworld/src/main/resources/IrisDataset).
 
-Define features
+**Define features**
 ```
 val id = FeatureBuilder.Integral[Iris].extract(_.getID.toIntegral).asPredictor
 val sepalLength = FeatureBuilder.Real[Iris].extract(_.getSepalLength.toReal).asPredictor
@@ -11,11 +11,14 @@ val petalWidth = FeatureBuilder.Real[Iris].extract(_.getPetalWidth.toReal).asPre
 val irisClass = FeatureBuilder.Text[Iris].extract(_.getClass$.toText).asResponse
 
 ```
+**Feature Engineering**
 
 ```
 private val labels = irisClass.indexed()
 private val features = Seq(sepalLength, sepalWidth, petalLength, petalWidth).transmogrify()
-
+```
+**Modeling & Evaluation**
+```
 val (pred, raw, prob) = MultiClassificationModelSelector
   .withCrossValidation(splitter = Some(DataCutter(reserveTestFraction = 0.2, seed = randomSeed)), seed = randomSeed)
   .setDecisionTreeSeed(randomSeed)
