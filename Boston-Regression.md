@@ -2,7 +2,7 @@ The following code illustrates how OP can be used to do linear regression. We us
 The code for this example can be found [here](https://github.com/salesforce/op/tree/master/helloworld/src/main/scala/com/salesforce/hw/boston), and the data over [here](https://github.com/salesforce/op/tree/master/helloworld/src/main/resources/BostonDataset).
 
 **Define features**
-```
+```scala
 val rowId = FeatureBuilder.Integral[BostonHouse].extract(_.rowId.toIntegral).asPredictor
 val crim = FeatureBuilder.RealNN[BostonHouse].extract(_.crim.toRealNN).asPredictor
 val zn = FeatureBuilder.RealNN[BostonHouse].extract(_.zn.toRealNN).asPredictor
@@ -22,12 +22,12 @@ val medv = FeatureBuilder.RealNN[BostonHouse].extract(_.medv.toRealNN).asRespons
 ```
 **Feature Engineering**
 
-```
-private val labels = irisClass.indexed()
-private val features = Seq(sepalLength, sepalWidth, petalLength, petalWidth).transmogrify()
+```scala
+val labels = irisClass.indexed()
+val features = Seq(sepalLength, sepalWidth, petalLength, petalWidth).transmogrify()
 ```
 **Modeling & Evaluation**
-```
+```scala
 val houseFeatures = Seq(crim, zn, indus, chas, nox, rm, age, dis, rad, tax, ptratio, b,
     lstat).transmogrify()
 
@@ -54,24 +54,27 @@ def runner(opParams: OpParams): OpWorkflowRunner =
   )
 ```
 You can run the code using the following commands for train, score and evaluate:
-```
+```bash
 cd helloworld
 ```
 **Train**
-```./gradlew -q sparkSubmit -Dmain=com.salesforce.hw.boston.OpBoston -Dargs="\
+```bash
+./gradlew -q sparkSubmit -Dmain=com.salesforce.hw.boston.OpBoston -Dargs="\
 --run-type=train \
 --model-location=/tmp/boston-model \
 --read-location BostonHouse=`pwd`/src/main/resources/BostonDataset/housing.data"
 ```
 **Score**
-```./gradlew -q sparkSubmit -Dmain=com.salesforce.hw.boston.OpBoston -Dargs="\
+```bash
+./gradlew -q sparkSubmit -Dmain=com.salesforce.hw.boston.OpBoston -Dargs="\
 --run-type=score \
 --model-location=/tmp/boston-model \
 --read-location BostonHouse=`pwd`/src/main/resources/BostonDataset/housing.data \
 --write-location=/tmp/boston-scores"
 ```
 **Evaluate**
-```./gradlew -q sparkSubmit -Dmain=com.salesforce.hw.boston.OpBoston -Dargs="\
+```bash
+./gradlew -q sparkSubmit -Dmain=com.salesforce.hw.boston.OpBoston -Dargs="\
 --run-type=evaluate \
 --read-location BostonHouse=`pwd`/src/main/resources/BostonDataset/housing.data \
 --write-location=/tmp/boston-eval \
