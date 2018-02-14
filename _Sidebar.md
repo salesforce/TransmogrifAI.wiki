@@ -51,4 +51,5 @@
     * [Creating a custom evaluator](Using-OP#creating-a-custom-evaluator)
   * [OP App and OP Runner](Using-OP#op-app-and-op-runner)
   * [Parameter Injection Into Workflows and Workflow Runners](Using-OP#parameter-injection-into-workflows-and-workflow-runners)
+* [Talks](Talks)
 
