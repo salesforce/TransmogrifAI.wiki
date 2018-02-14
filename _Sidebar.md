@@ -12,6 +12,7 @@
   * [SanityChecker](AutoML-Stages#sanitychecker)
   * [ModelSelectors](AutoML-Stages#modelselectors)
 * [Optimus Prime FAQ](Optimus-Prime-FAQ)
+* [Talks](Talks)
 * [Using OP](Using-OP)
   * [Features](Using-OP#features)
     * [Type Hierarchy and Automatic Feature Engineering](Using-OP#type-hierarchy-and-automatic-feature-engineering)
@@ -51,5 +52,5 @@
     * [Creating a custom evaluator](Using-OP#creating-a-custom-evaluator)
   * [OP App and OP Runner](Using-OP#op-app-and-op-runner)
   * [Parameter Injection Into Workflows and Workflow Runners](Using-OP#parameter-injection-into-workflows-and-workflow-runners)
-* [Talks](Talks)
+
 
