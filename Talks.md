@@ -2,4 +2,4 @@
 * [Embracing a Taxonomy of Types to Simplify Machine Learning](https://databricks.com/session/embracing-a-taxonomy-of-types-to-simplify-machine-learning), Leah McGuire, Spark Summit 2017, [Slides](https://www.slideshare.net/databricks/embracing-a-taxonomy-of-types-to-simplify-machine-learning-with-leah-mcguire)
 * [When all the world’s data scientists are just not enough](https://atscaleconference.com/videos/when-all-the-worlds-data-scientists-are-just-not-enough/), Shubha Nabar, The @Scale Conference, 2017
 * [Low Touch Machine Learning](https://www.youtube.com/watch?v=PKTvo9X9Sjg), Leah McGuire, Spark Summit 2017
-
+* [Fantastic ML apps and how to build them](https://www.youtube.com/watch?v=J5YNiaZbUJI), Matthew Tovbin, Scale By The Bay 2017, [Slides](https://www.slideshare.net/MatthewTovbin/fantastic-ml-apps-and-how-to-build-them)
