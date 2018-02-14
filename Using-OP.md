@@ -1,42 +1,42 @@
 ## Table Of Contents
-* [Features](Documentation#features)
-  * [Type Hierarchy and Automatic Feature Engineering](Documentation#type-hierarchy-and-automatic-feature-engineering)
-  * [Feature Creation](Documentation#feature-creation)
-  * [FeatureBuilders](Documentation#featurebuilders)
-* [Stages](Documentation#stages)
-* [Transformers](Documentation#transformers)
-  * [OP transformers](Documentation#op-transformers)
-  * [Writing your own transformer](Documentation#writing-your-own-transformer)
-  * [Wrapping a SparkML transformer](Documentation#wrapping-a-sparkml-transformer)
-  * [Wrapping a non serializable external library](Documentation#wrapping-a-non-serializable-external-library)
-* [Estimators](Documentation#estimators)
-  * [OP Estimators](Documentation#op-estimators)
-  * [Writing your own estimator](Documentation#writing-your-own-estimator)
-  * [Wrapping a SparkML estimator](Documentation#wrapping-a-sparkml-estimator)
-* [Creating Shortcuts for Transformers and Estimators](Documentation#creating-shortcuts-for-transformers-and-estimators)
-  * [Shortcuts Naming Convention](Documentation#shortcuts-naming-convention)
-* [Interoperability with SparkML](Documentation#interoperability-with-sparkml)
-* [Workflows](Documentation#workflows)
-  * [Creating A Workflow](Documentation#creating-a-workflow)
-  * [Fitting a Workflow](Documentation#fitting-a-workflow)
-  * [Fitted Workflows](Documentation#fitted-workflows)
-  * [Saving Workflows](Documentation#saving-workflows)
-  * [Loading saved Workflows](Documentation#loading-saved-workflows)
-  * [Extracting ModelInsights from a Fitted Workflow](Documentation#extracting-modelinsights-from-a-fitted-workflow)
-  * [Extracting a Particular Stage from a Fitted Workflow](Documentation#extracting-a-particular-stage-from-a-fitted-workflow)
-  * [Adding new features to a fitted workflow](Documentation#adding-new-features-to-a-fitted-workflow)
-* [Metadata](Documentation#metadata)
-* [DataReaders](Documentation#datareaders)
-  * [Aggregate Data Readers](Documentation#aggregate-data-readers)
-  * [Conditional Data Readers](Documentation#conditional-data-readers)
-  * [Joined Data Readers](Documentation#joined-data-readers)
-* [Evaluators](Documentation#evaluators)
-  * [Evaluators Factory](Documentation#evaluators-factory)
-  * [Single Evaluation](Documentation#single-evaluation)
-  * [Multiple Evaluation](Documentation#multiple-evaluation)
-  * [Creating a custom evaluator](Documentation#creating-a-custom-evaluator)
-* [OP App and OP Runner](Documentation#op-app-and-op-runner)
-* [Parameter Injection Into Workflows and Workflow Runners](Documentation#parameter-injection-into-workflows-and-workflow-runners)
+* [Features](Using-OP#features)
+  * [Type Hierarchy and Automatic Feature Engineering](Using-OP#type-hierarchy-and-automatic-feature-engineering)
+  * [Feature Creation](Using-OP#feature-creation)
+  * [FeatureBuilders](Using-OP#featurebuilders)
+* [Stages](Using-OP#stages)
+* [Transformers](Using-OP#transformers)
+  * [OP transformers](Using-OP#op-transformers)
+  * [Writing your own transformer](Using-OP#writing-your-own-transformer)
+  * [Wrapping a SparkML transformer](Using-OP#wrapping-a-sparkml-transformer)
+  * [Wrapping a non serializable external library](Using-OP#wrapping-a-non-serializable-external-library)
+* [Estimators](Using-OP#estimators)
+  * [OP Estimators](Using-OP#op-estimators)
+  * [Writing your own estimator](Using-OP#writing-your-own-estimator)
+  * [Wrapping a SparkML estimator](Using-OP#wrapping-a-sparkml-estimator)
+* [Creating Shortcuts for Transformers and Estimators](Using-OP#creating-shortcuts-for-transformers-and-estimators)
+  * [Shortcuts Naming Convention](Using-OP#shortcuts-naming-convention)
+* [Interoperability with SparkML](Using-OP#interoperability-with-sparkml)
+* [Workflows](Using-OP#workflows)
+  * [Creating A Workflow](Using-OP#creating-a-workflow)
+  * [Fitting a Workflow](Using-OP#fitting-a-workflow)
+  * [Fitted Workflows](Using-OP#fitted-workflows)
+  * [Saving Workflows](Using-OP#saving-workflows)
+  * [Loading saved Workflows](Using-OP#loading-saved-workflows)
+  * [Extracting ModelInsights from a Fitted Workflow](Using-OP#extracting-modelinsights-from-a-fitted-workflow)
+  * [Extracting a Particular Stage from a Fitted Workflow](Using-OP#extracting-a-particular-stage-from-a-fitted-workflow)
+  * [Adding new features to a fitted workflow](Using-OP#adding-new-features-to-a-fitted-workflow)
+* [Metadata](Using-OP#metadata)
+* [DataReaders](Using-OP#datareaders)
+  * [Aggregate Data Readers](Using-OP#aggregate-data-readers)
+  * [Conditional Data Readers](Using-OP#conditional-data-readers)
+  * [Joined Data Readers](Using-OP#joined-data-readers)
+* [Evaluators](Using-OP#evaluators)
+  * [Evaluators Factory](Using-OP#evaluators-factory)
+  * [Single Evaluation](Using-OP#single-evaluation)
+  * [Multiple Evaluation](Using-OP#multiple-evaluation)
+  * [Creating a custom evaluator](Using-OP#creating-a-custom-evaluator)
+* [OP App and OP Runner](Using-OP#op-app-and-op-runner)
+* [Parameter Injection Into Workflows and Workflow Runners](Using-OP#parameter-injection-into-workflows-and-workflow-runners)
 
 
 ## Features
@@ -82,7 +82,7 @@ Each Feature is created either using a FeatureBuilder (which is a special type o
 
 ## FeatureBuilders
 
-FeatureBuilders are used to specify how raw features must be extracted and aggregated from the source data. They are passed into the [DataReaders](Documentation#datareaders) during the  feature generation stage in order to produce the data expected by later Stages (Estimators and Transformers) in the Workflow. FeatureBuilders specify all of the information needed to make the feature with various parts of the build command, for example:
+FeatureBuilders are used to specify how raw features must be extracted and aggregated from the source data. They are passed into the [DataReaders](Using-OP#datareaders) during the  feature generation stage in order to produce the data expected by later Stages (Estimators and Transformers) in the Workflow. FeatureBuilders specify all of the information needed to make the feature with various parts of the build command, for example:
 
 ```scala
 val sex = FeatureBuilder.PickList[Passenger]
@@ -110,7 +110,7 @@ ML algorithms, such as Logistic Regression, are examples of Estimators that when
 
 Once you have specified how the raw features are extracted, you can also specify how you would like them to be transformed via Transformers.
 
-Transformers are a Spark ML concept that describes classes which perform a map operation from one or several columns in a dataset to a new column. The important thing to keep in mind about Transformers is that because they are map operations they act only within a row - no information about the contents of other rows can be integrated into transformers directly. If information about the contents of the full column are needed (for instance if you need to know the distribution of a numeric column) you must use an [Estimator](Documentation#estimators) to produce a transformer which contains that information.
+Transformers are a Spark ML concept that describes classes which perform a map operation from one or several columns in a dataset to a new column. The important thing to keep in mind about Transformers is that because they are map operations they act only within a row - no information about the contents of other rows can be integrated into transformers directly. If information about the contents of the full column are needed (for instance if you need to know the distribution of a numeric column) you must use an [Estimator](Using-OP#estimators) to produce a transformer which contains that information.
 
 ### OP Transformers
 
@@ -453,7 +453,7 @@ val workflow = new OpWorkflow()
    .setInputDataSet[Passenger](passengerDataSet) // passengerDataSet is a DataSet[Passenger] or RDD[Passenger]
 ```
 
-DataReaders are used to load and process data before entry into the workflow, for example aggregation of data or joining of multiple data sources can easily be performed using DataReaders as described in the [DataReaders](Documentation#datareaders) section below. If you have a dataset already loaded and simply wish to pass it into the Workflow the `setInputDataSet` and `setInputRdd` methods will create a simple DataReader for you to allow this.
+DataReaders are used to load and process data before entry into the workflow, for example aggregation of data or joining of multiple data sources can easily be performed using DataReaders as described in the [DataReaders](Using-OP#datareaders) section below. If you have a dataset already loaded and simply wish to pass it into the Workflow the `setInputDataSet` and `setInputRdd` methods will create a simple DataReader for you to allow this.
 
 It is important to understand that up until this point nothing has happened. While all the Features, Stages (transformers + estimators), and data source have been defined, none of the actual data associated with the  features has been computed. Computation does not happen and Features are not materialized until the Workflow is fitted.
 
@@ -540,7 +540,7 @@ val results = workflowModel
 
 Once you have fit your Workflow you often wish to examine the results of the fit to evaluate whether your should use the workflow going forward. We provide two mechanisms for examining the results of the workflow.
 
-The first is the `.summary()` (or `summaryJson()`) method that pulls all [metadata](Documentation#metadata) generated by the stages in the workflow into a string (or JSON) for consumption.
+The first is the `.summary()` (or `summaryJson()`) method that pulls all [metadata](Using-OP#metadata) generated by the stages in the workflow into a string (or JSON) for consumption.
 
 The second mechanism is the `modelInsights(feature)` method. This method take the feeature you which to get a model history for (necessary since multiple models can be run in the same workflow) and extracts as much information as possible about the modeling process for that feature, returning a [ModelInsights](https://github.salesforceiq.com/einstein/optimus-prime/blob/dev/core/src/main/scala/com/salesforce/op/ModelInsights.scala) object. This method traces the history of the input feature (which should be the output of the model of interest) to find the last ModelSelector stage aplied and the last SanityChecker stage applied to the feature vector that went into creating the model output feature. It collects the metadata from all of the stages and the feature vector to create a summary of all of the information collected in these stages and groups the information so that all feature information can be traced to the raw input features used in modeling. It also contains the training parameters and stage parameters used in training for reference across runs.
 
@@ -608,7 +608,7 @@ val metadata = workflowModel.getOriginStageOf(checkedFeatures).getMetadata()
 val summaryData = SanityCheckerSummary.fromMetadata(metadata.getSummaryMetadata())
 ```
 
-If you wish to combine the metadata from stages commonly used in modeling (ModelSelectors, SanityCheckers, Vectorizers) into a single easy(er) to reference case class we have provided a method for this in the [WorkflowModel](Documentation#extracting-modelInsights-from-a-fitted-workflow) so that users don't need to stitch this information together for themselves.
+If you wish to combine the metadata from stages commonly used in modeling (ModelSelectors, SanityCheckers, Vectorizers) into a single easy(er) to reference case class we have provided a method for this in the [WorkflowModel](Using-OP#extracting-modelInsights-from-a-fitted-workflow) so that users don't need to stitch this information together for themselves.
 
 In addition to accessing Metadata that is created by stages you may wish to add Metadata to stages of your own. For example if you created your own string indexer to map strings to integers (though we have a stage that does [this](https://github.com/salesforce/op/blob/master/core/src/main/scala/com/salesforce/op/stages/impl/feature/OpStringIndexerNoFilter.scala)), you might wish to save the mapping from idex back to string in the Metadata of the new column of integers you are creating. You would do this within the `fitFn` of the Estimator you are creating by using the `setMetadata(meta: Metadata)` method. You need a MetadataBuilder object to work with Metadata, which is essentially a wrapper around a Map of Map.  For example, within an Estimator you would get a reference to a MetadataBuilder and use it as follows:
 
@@ -647,7 +647,7 @@ We provide utility functions to simplify working with Metadata in [com.salesforc
  
 DataReaders define how data should be loaded into the workflow. They load and process raw data to produce the Dataframe used by the workflow. DataReaders are tied to a specific data source with the type of the raw loaded data (for example the AVRO schema or a case class describing the columns in a CSV).
 
-There are three types of DataReaders. Simple DataReaders just load the data and return a DataFrame with one row for each row of data read. [Aggregate DataReaders](Documentation#aggregate-data-readers) will group the data by the entity (the thing you are scoring) key and combine values (with or without time filters) based on the aggregation function associated with each feature definition. For example aggregate readers can be used to compute features like total spend from a list of transactions. [Conditional DataReaders](Documentation#conditional-data-readers) are like aggregate readers but they allow an daynamic time cuttoff for each row that depends on fullfilment of a user defined condition. For example conditional readers can be used to compute features like total spend before a user becomes a member. These readers can be combined to [join](Documentation#joined-data-readers) multiple datasources.
+There are three types of DataReaders. Simple DataReaders just load the data and return a DataFrame with one row for each row of data read. [Aggregate DataReaders](Using-OP#aggregate-data-readers) will group the data by the entity (the thing you are scoring) key and combine values (with or without time filters) based on the aggregation function associated with each feature definition. For example aggregate readers can be used to compute features like total spend from a list of transactions. [Conditional DataReaders](Using-OP#conditional-data-readers) are like aggregate readers but they allow an daynamic time cuttoff for each row that depends on fullfilment of a user defined condition. For example conditional readers can be used to compute features like total spend before a user becomes a member. These readers can be combined to [join](Using-OP#joined-data-readers) multiple datasources.
 
 A constructor object provides shortcuts for defining most commonly used data readers. Defiing a data reader requires specifying the type of the data being read and the key for the data (the entity being scored).
 
