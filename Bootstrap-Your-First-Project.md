@@ -3,11 +3,9 @@ As an illustration, let's generate a binary classification model with the Titani
 
 ### Prerequisites
 * Java 1.8
-* Spark 2.2.1 (https://spark.apache.org/downloads.html)
-* Generate github API token here: [github api token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line) and then set it as an environment variable
-```
-export GITHUB_API_TOKEN=<MY_TOKEN>
-``` 
+* Download Spark 2.2.1 (https://spark.apache.org/downloads.html), unzip it and then `export SPARK_HOME=<SPARK_FOLDER>`
+* Generate Github api token [here](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line) and then set it as an environment variable: `export GITHUB_API_TOKEN=<MY_TOKEN>`
+
 ### Quick Start
 Clone the Optimus Prime repo:
 ```bash
