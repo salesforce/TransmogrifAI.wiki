@@ -23,14 +23,11 @@ val medv = FeatureBuilder.RealNN[BostonHouse].extract(_.medv.toRealNN).asRespons
 **Feature Engineering**
 
 ```scala
-val labels = irisClass.indexed()
-val features = Seq(sepalLength, sepalWidth, petalLength, petalWidth).transmogrify()
+val houseFeatures = Seq(crim, zn, indus, chas, nox, rm, age, dis, rad, tax, ptratio, b,
+    lstat).transmogrify()
 ```
 **Modeling & Evaluation**
 ```scala
-val houseFeatures = Seq(crim, zn, indus, chas, nox, rm, age, dis, rad, tax, ptratio, b,
-    lstat).transmogrify()
-
 val prediction = RegressionModelSelector
   .withCrossValidation(dataSplitter = Option(DataSplitter(seed = randomSeed)), seed = randomSeed)
   .setRandomForestSeed(randomSeed)
