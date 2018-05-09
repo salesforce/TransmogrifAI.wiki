@@ -1,6 +1,12 @@
+
 ## Vectorizers and Transmogrification
 
-Optimus Prime vectorizers (shortcut ```.transmogrify()``` or ```.autoTransform()``` if you hate fun) take in a sequence of features, automatically apply default transformations to them based on feature types (e.g. split Emails and pivot out the top K domains) and combine them into a single vector. This is in essence the automatic feature engineering Stage of Optimus Prime. This means that rather than specifying all manipulations necessary for each feature type the user can simply use the .transmogrify() method on all raw input features. Of course specific feature engineering is also possible and can be used in combination with automatic type specific transformations. Each feature type has an associated ```.vectorize(....)``` method that will transform the feature into a feature vector given some input parameters. Each ```.vectorize(....)``` method behaves differently according to the type of feature being transformed. In addition, automatic feature engineering can be discarded altogether in favor of manual feature engineering and manual vector combination using the VectorsCombiner Transformer (short-hand ```.combine()```) if the user desires to have complete control over feature engineering.
+Optimus Prime [vectorizers](https://github.com/salesforce/op/blob/master/core/src/main/scala/com/salesforce/op/stages/impl/feature/Transmogrifier.scala) (shortcut ```.transmogrify()``` or ```.autoTransform()``` if you hate fun) take in a sequence of features, automatically apply default transformations to them based on feature types (e.g. split Emails and pivot out the top K domains) and combine them into a single vector. This is in essence the automatic feature engineering Stage of Optimus Prime. This means that rather than specifying all manipulations necessary for each feature type the user can simply use the .transmogrify() method on all raw input features. Of course specific feature engineering is also possible and can be used in combination with automatic type specific transformations. Each feature type has an associated ```.vectorize(....)``` method that will transform the feature into a feature vector given some input parameters. Each ```.vectorize(....)``` method behaves differently according to the type of feature being transformed. In addition, automatic feature engineering can be discarded altogether in favor of manual feature engineering and manual vector combination using the VectorsCombiner Transformer (short-hand ```.combine()```) if the user desires to have complete control over feature engineering.
+
+## RawFeatureFilter
+
+One of the fundamental assumptions of machine learning is that the data you are using to train your model reflects the data that you wish to score. Optimus Prime has an optional stage after data reading that allows to to check that your features do not violate this assumption and remove any features that do. This stage is called the [RawFeatureFilter](https://github.com/salesforce/op/blob/master/core/src/main/scala/com/salesforce/op/filters/RawFeatureFilter.scala), and to use it you simply call the method `withRawFeatureFilter(Some(trainReader), Some(scoreReader),...)` on your [Workflow](https://github.com/salesforce/op/blob/master/core/src/main/scala/com/salesforce/op/OpWorkflow.scala#L360). This method takes the training and scoring data readers as well as some optional settings for when to exclude features (If you specify the data path in the [OpParams](https://github.com/salesforce/op/blob/master/features/src/main/scala/com/salesforce/op/OpParams.scala) passed into the Workflow you will need to set the score data path in the `alternateReaderParams`).  It will load the training and scoring data and exclude individual features based on fill rate, retaliative fill rate between training ans scoring, or differences in the distribution of data between training and scoring. This stage can eliminate many issues, such as leakage of information that is only filled out after the label and changes in data collection practices, before they effect your model.
+
 
 ## SanityChecker
 
@@ -26,7 +32,7 @@ val metadata = fittedWorkflow.getOriginStageOf(checkedFeatures).getMetadata()
 
 ```
 
-The metadata contains a summary of the sanity checker and can be cast into a [case class](https://github.com/salesforce/op/blob/master/core/src/main/scala/com/salesforce/op/stages/impl/preparators/SanityCheckerMetadata.scala#L78) containing this info for easy use:
+The metadata contains a summary of the sanity checker and can be cast into a [case class](https://github.com/salesforce/op/blob/master/core/src/main/scala/com/salesforce/op/stages/impl/preparators/SanityCheckerMetadata.scala#L74) containing this info for easy use: 
 
 ```scala
 val summaryData = SanityCheckerSummary.fromMetadata(metadata.getSummaryMetadata())
@@ -73,8 +79,8 @@ val columnsDroppedInfo = columnInfo.filter(c => droppedNames.contains(c.makeColN
 
 ## ModelSelectors
 
-The ClassificationModelSelector is an Estimator that uses data to find the best model for a binary classification task. Currently the possible classification models that can be applied in the selector are` LogisticRegression`, `DecisionTrees`, `RandomForest` and `NaiveBayes`.  The best model is selected via a CrossValidation or TrainingSplit. ClassificationModelSelector will use Spark's `CrossValidator` for each model tried, select the best SparkML model and wrap it. It is also possible to perform hyperparameter tuning for each model through a grid search.
-An example is model selection between `LogisticRegression` and `RandomForest`  : 
+The ModelSelector is an Estimator that uses data to find the best model. BinaryClassificationModelSelector is for  binary classification tasks, multi classification tasks can be done using MultiClassificationModelSelector. Best Regression model are done through RegressionModelSelector. Currently the possible classification models that can be applied in the selector are` LogisticRegression`, `DecisionTrees`, `RandomForest` and `NaiveBayes`. The possible regression models are ` LinearRegression`, `DecisionTrees`, `RandomForest` and `GBTrees`. The best model is selected via a CrossValidation or TrainingSplit, by picking the best SparkML model and wraping it. It is also possible to perform hyperparameter tuning for each model through a grid search.
+An example is binary classification model selection between `LogisticRegression` and `RandomForest`  : 
 
 ```scala
 val modelSelector = BinaryClassificationModelSelector()
@@ -91,7 +97,7 @@ val modelSelector = BinaryClassificationModelSelector
  .setInput(survived, passengerFeatures)
 ```
 
-Before evaluating each model,  ClassificationModelSelector will  balance the dataset by oversampling the minority class and undersampling the majority class. The user can decide on the balancing by for instance setting the targeted  proportion for the minority class the balanced dataset : 
+Before evaluating each model,  it is possible for the BinaryClassificationModelSelector to balance the dataset by oversampling the minority class and undersampling the majority class. The user can decide on the balancing by for instance setting the targeted  proportion for the minority class the balanced dataset : 
 
 ```scala
 val modelSelector = BinaryClassificationModelSelector
@@ -100,7 +106,7 @@ val modelSelector = BinaryClassificationModelSelector
  .setInput(survived, passengerFeatures)
 ```
 
-Finally, each potential model can have its hyper-parameters tuned for the model selection. In case of setting multiple values for the same parameter,  ClassificationModelSelector will add a grid that will be used during Cross Validation via grid search: 
+Finally, each potential model can have its hyper-parameters tuned for the model selection. In case of setting multiple values for the same parameter,  ModelSelector will add a grid that will be used during Cross Validation via grid search: 
 
 ```scala
 modelSelector.setLogisticRegressionRegParam(0.1)
@@ -110,7 +116,7 @@ modelSelector.setLogisticRegressionRegParam(0.1)
 ```
 
 
-The return type of the ClassificationModelSelector is a triplet of numeric, vector, and vector features representing the probability, raw prediction and prediction columns outputted by the model selector once it is fit and applied to raw data.
+The return type of the BinaryClassificationModelSelector (and MultiClassificationModelSelector) is a triplet of numeric, vector, and vector features representing the prediction, raw prediction and normalized raw prediction (or probability) columns outputted by the model selector once it is fit and applied to raw data.
 
 ```scala
 val (pred, rawPred, prob): (Feature[RealNN], Feature[OpVector], Feature[OpVector]) =

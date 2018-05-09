@@ -49,3 +49,7 @@ import com.salesforce.op.utils.spark.RichStructType._
 
 ## 6) I don't need joins or aggregations in my data preparation why can't I just use Spark to load my data and pass it into a Workflow?
 You can! Simply use the `.setInputRDD(myRDD)` or `.setInputDataSet(myDataSet)` methods on Workflow to pass in your data.
+
+## 7) How do I examine intermediate data when trying to debug my ML workflow?
+You can generate data up to any particular point in the Workflow using the method `.computeDataUpTo(myFeature)`. Calling this method on your Workflow or WorkflowModel will compute a DataFrame which contains all of the rows for features created up to that point in your flow.
+
