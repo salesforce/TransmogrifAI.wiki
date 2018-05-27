@@ -1,2 +1,1 @@
-Copyright (c) 2017, Salesforce.com, Inc.
-All rights reserved.
+[BSD 3-clause](License) © Salesforce.com, Inc.
