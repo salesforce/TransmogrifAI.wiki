@@ -201,6 +201,39 @@ class TextTokenizer
 )
 ```
 
+**Testing your transformer**
+
+As part of OP Test Kit we provide a handy base class to test transformers: `OpTransformerSpec`. It includes checks that transformer's code & params are serializable, transformer transforms data & schema as expected, as well as metadata checks. Below is example of a transformer test:
+
+```scala
+@RunWith(classOf[JUnitRunner])
+class UnaryTransformerTest extends OpTransformerSpec[Real, UnaryLambdaTransformer[Real, Real]] {
+
+  /**
+   * Input Dataset to transform
+   */
+  val (inputData, f1) = TestFeatureBuilder(Seq(Some(1), Some(2), Some(3), None).map(_.toReal))
+
+  /**
+   * [[OpTransformer]] instance to be tested
+   */
+  val transformer = new UnaryLambdaTransformer[Real, Real](
+    operationName = "unary",
+    transformFn = r => r.v.map(_ * 2.0).toReal
+  ).setInput(f1)
+
+  /**
+   * Expected result of the transformer applied on the Input Dataset
+   */
+  val expectedResult = Seq(Real(2), Real(4), Real(6), Real.empty)
+
+  // Any additional tests you might have
+  it should "do another thing" in {
+    // your asserts here
+  }
+}
+```
+
 ### Wrapping a SparkML transformer
 
 Many of SparkML's transformers inherit from their [UnaryTransformer](https://spark.apache.org/docs/2.0.0/api/java/org/apache/spark/ml/UnaryTransformer.html), which is an abstract class for transformers that take one input column, apply a transformation, and output the result as a new column.  An example of such a transformer is [Normalizer](https://spark.apache.org/docs/2.0.0/api/java/org/apache/spark/ml/feature/Normalizer.html), which normalizes a vector to have unit norm using the given p-norm.  We can use the Normalizer to illustrate how to wrap a SparkML transformer that inherits from their UnaryTransformer:
@@ -331,6 +364,37 @@ class MinMaxModel(override val uid, val min: Double, val scale: Double)
  extends UnaryModel[RealNN, RealNN](uid, "min max scaler") {
   def transformFn: RealNN => RealNN =
    (input: RealNN) => { ((input.value - min) / scale).toRealNN }
+}
+```
+
+
+**Testing your estimator**
+
+As part of OP Test Kit we provide a handy base class to test estimators: `OpEstimatorSpec`. It includes checks that estimator's code & params are serializable, fitted model is of expected type and verifies that the model transforms data & schema as expected, as well as metadata checks. Below is example of an estimator test:
+
+```scala
+@RunWith(classOf[JUnitRunner])
+class UnaryEstimatorTest extends OpEstimatorSpec[Real, UnaryModel[Real, Real], UnaryEstimator[Real, Real]] {
+
+  /**
+   * Input Dataset to fit & transform
+   */
+  val (inputData, f1) = TestFeatureBuilder(Seq(1.0, 5.0, 3.0, 2.0, 6.0).toReal)
+
+  /**
+   * Estimator instance to be tested
+   */
+  val estimator = new MinMaxNormEstimator().setInput(f1)
+
+  /**
+   * Expected result of the transformer applied on the Input Dataset
+   */
+  val expectedResult = Seq(0.0, 0.8, 0.4, 0.2, 1.0).map(_.toReal)
+
+  // Any additional tests you might have
+  it should "do another thing" in {
+    // your asserts here
+  }
 }
 ```
 
@@ -490,8 +554,8 @@ The `score` method will execute the entire pipeline up to the final result Featu
 
 ```scala
 // same method will work on workflows and workflowModels
-val df = workflow.computeUpTo(normedAge)
-val df = workflowModel.computeUpTo(normedAge)
+val df = workflow.computeDataUpTo(normedAge)
+val df = workflowModel.computeDataUpTo(normedAge)
 ```
 
 Here it is important to realize that when models are shared across applications, or namespaces, all Features must be within the scope of the calling application. A user developing a model with the intention of sharing it must take care to properly define and expose all Features.
@@ -583,7 +647,7 @@ The Feature created by the Stage can be used as a handle to retrieve the specifi
 If you wish use stages from model that was perviously fit (for example to recalibrate the final score on a separate dataset) it is possible to add the fitted stages to new Workflow with the following syntax:
 
 ```scala
-val fittedModel = ... \\ a fitted workflow containing model stages that you with to re-use without refitting to the new dataset
+val fittedModel = ... // a fitted workflow containing model stages that you wish to re-use without refitting to the new dataset
 val workflow = new OpWorkflow().setResultFeatures(calibration).setReader(calibrationReader)
 val newWorkflow = workflow.withModelStages(fittedModel)
 ```
