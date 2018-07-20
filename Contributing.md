@@ -15,4 +15,4 @@ Please refer to each project's style guidelines and guidelines for submitting pa
 5. **Push** your work back up to your fork.
 6. **Submit** a Pull Request so that we can review your changes.
 
-> NOTE: Be sure to sync [your fork](https://help.github.com/articles/syncing-a-fork/) before making a pull request!
+> **NOTE**: Be sure to sync [your fork](https://help.github.com/articles/syncing-a-fork/) before making a pull request!
