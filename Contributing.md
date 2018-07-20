@@ -8,7 +8,7 @@ Use [Issues](https://github.com/salesforce/op/issues) page to submit issues and 
 
 1. **Search** for an existing issue. If none exists, create a new issue so that other contributors can keep track of what you are trying to add/fix and offer suggestions (or let you know if there is already an effort in progress).
 2. **Fork** the repo.
-3. **Clone** the forked project to your own machine.
+3. **Clone** the forked repo to your own machine.
 4. **Commit** changes to your own branch.
 5. **Push** your work back up to your fork.
 6. **Submit** a [Pull Request](https://github.com/salesforce/op/pulls) against the `master` branch and refer to the issue(s) you are fixing.
