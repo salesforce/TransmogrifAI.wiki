@@ -1,4 +1,5 @@
 * [About](Home)
+* [Contributing](Contributing)
 * [Overview and Abstractions](Overview-and-Abstractions)
 * QuickStart
   * [Running from spark-shell](Running-Optimus-Prime-from-spark-shell)
