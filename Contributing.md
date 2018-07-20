@@ -17,7 +17,7 @@ Try not to pollute your pull request with unintended changes. Keep it simple and
 
 > **NOTE**: Be sure to [sync your fork](https://help.github.com/articles/syncing-a-fork/) before making a pull request.
 
-# Checklist
+# Requirements Checklist
 
 - [x] Clean, simple, well styled code
 - [x] Comments
