@@ -15,7 +15,7 @@ Use [Issues](https://github.com/salesforce/op/issues) page to submit issues and 
 
 Try not to pollute your pull request with unintended changes. Keep it simple and small.
 
-> **NOTE**: Be sure to sync [your fork](https://help.github.com/articles/syncing-a-fork/) before making a pull request.
+> **NOTE**: Be sure to [sync your fork](https://help.github.com/articles/syncing-a-fork/) before making a pull request.
 
 # Checklist
 
