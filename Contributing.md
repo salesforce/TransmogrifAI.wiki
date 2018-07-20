@@ -23,11 +23,12 @@ Try not to pollute your pull request with unintended changes. Keep it simple and
 - [x] Comments
   - Module-level comments
   - Function-level comments
-  - Comment on complex blocks of code or algorithms (include references to sources)
+  - Comments on complex blocks of code or algorithms (include references to sources)
 - [x] Tests
-  - We use [ScalaTest](http://www.scalatest.org/).
-  - We also offer a testkit that contains a bunch of testing facilities you would need. Simply `import com.salesforce.op.test._` and borrow inspiration from existing tests.
   - Increase code coverage, not versa.
+  - Use [ScalaTest](http://www.scalatest.org/) with `FlatSpec` and `PropSpec`.
+  - Use our testkit that contains a bunch of testing facilities you would need. Simply `import com.salesforce.op.test._` and borrow inspiration from existing tests.
+
 - [x] Dependencies
   - Good licenses (ok to use): BSD, Apache 2.0, MIT, ISC, MPL
   - Maybe ok licenses (we need to check with legal): GPL v2, LGPL
