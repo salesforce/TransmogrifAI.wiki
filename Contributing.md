@@ -19,7 +19,7 @@ Try not to pollute your pull request with unintended changes. Keep it simple and
 
 # Checklist
 
-- [x] Clean, simple, well styled code
+- [x] Clean, simple, well styled
 - [x] Comments
   - Module-level comments
   - Function-level comments
