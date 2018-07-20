@@ -33,7 +33,7 @@ Try not to pollute your pull request with unintended changes. Keep it simple and
   - Prefer BSD, Apache 2.0, MIT, ISC and MPL licenses.
 
 # Code of Conduct
-Follow the [Apache code of conduct](https://www.apache.org/foundation/policies/conduct.html).
+Follow the [Apache Code of Conduct](https://www.apache.org/foundation/policies/conduct.html).
 
 # License
 By contributing your code, you agree to license your contribution under the terms of the [BSD 3-Clause](License).
