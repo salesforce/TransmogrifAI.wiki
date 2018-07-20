@@ -32,6 +32,9 @@ Try not to pollute your pull request with unintended changes. Keep it simple and
   - Good licenses (ok to use): BSD, Apache 2.0, MIT, ISC, MPL
   - Maybe ok licenses (we need to check with legal): GPL v2, LGPL
   - Bad licenses (cannot use): GPL v3, Affero GPL
-        
+
+# Code of Conduct
+Follow the [Apache code of conduct](https://www.apache.org/foundation/policies/conduct.html).
+
 # License
 By contributing your code, you agree to license your contribution under the terms of the [BSD 3-Clause](License).
