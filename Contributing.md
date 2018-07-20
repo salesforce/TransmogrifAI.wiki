@@ -29,9 +29,8 @@ Try not to pollute your pull request with unintended changes. Keep it simple and
   - Use [ScalaTest](http://www.scalatest.org/) with `FlatSpec` and `PropSpec`.
   - Use our testkit that contains a bunch of testing facilities you would need. Simply `import com.salesforce.op.test._` and borrow inspiration from existing tests.
 - [x] Dependencies
-  - Good licenses (ok to use): BSD, Apache 2.0, MIT, ISC, MPL
-  - Maybe ok licenses (we need to check with legal): GPL v2, LGPL
-  - Bad licenses (cannot use): GPL v3, Affero GPL
+  - Minimize number of dependencies.
+  - Prefer BSD, Apache 2.0, MIT, ISC and MPL licenses.
 
 # Code of Conduct
 Follow the [Apache code of conduct](https://www.apache.org/foundation/policies/conduct.html).
