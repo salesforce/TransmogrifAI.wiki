@@ -2,7 +2,7 @@ This page lists recommendations and requirements for how to best contribute to O
 
 # Issues
 
-Use [Issues](https://github.com/salesforce/op/issues) page to submit issues and enhancement requests.
+Use [Issues](https://github.com/salesforce/op/issues) page to submit issues, enhancement requests and discuss ideas.
 
 # Contributing
 
