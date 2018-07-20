@@ -32,4 +32,4 @@ Feel free to submit issues and enhancement requests.
 - Follow Code style
         
 # License
-By contributing your code, you agree to license your contribution under the terms of the [BSD 3-Clause](License) license.
+By contributing your code, you agree to license your contribution under the terms of the [BSD 3-Clause](License).
