@@ -21,9 +21,8 @@ Try not to pollute your pull request with unintended changes. Keep it simple and
 
 - [x] Clean, simple, well styled code
 - [x] Comments
-  - Module-level comments
-  - Function-level comments
-  - Comments on complex blocks of code or algorithms (include references to sources)
+  - Module-level & function-level comments.
+  - Comments on complex blocks of code or algorithms (include references to sources).
 - [x] Tests
   - Increase code coverage, not versa.
   - Use [ScalaTest](http://www.scalatest.org/) with `FlatSpec` and `PropSpec`.
