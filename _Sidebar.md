@@ -1,5 +1,6 @@
 * [About](Home)
 * QuickStart
+  * [Installation](Installation)
   * [Running from spark-shell](Running-Optimus-Prime-from-spark-shell)
   * [Bootstrap Your First Project](Bootstrap-Your-First-Project)
 * [Motivation](Motivation)
