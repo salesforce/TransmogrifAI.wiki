@@ -1,9 +1,9 @@
 * [About](Home)
-* [Motivation](Motivation)
-* [Overview and Abstractions](Overview-and-Abstractions)
 * QuickStart
   * [Running from spark-shell](Running-Optimus-Prime-from-spark-shell)
   * [Bootstrap Your First Project](Bootstrap-Your-First-Project)
+* [Motivation](Motivation)
+* [Overview and Abstractions](Overview-and-Abstractions)
 * Examples
   * [Titanic Binary Classification](Example%3A-Titanic)
   * [Iris MultiClass Classification](Iris-MultiClass-Classification)
