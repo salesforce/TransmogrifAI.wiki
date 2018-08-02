@@ -20,6 +20,7 @@ implicit val spark = SparkSession.builder.config(conf).getOrCreate()
 
 Import TransmogrifAI:
 ```scala
+// All the OP functionality: feature types, feature builders, feature dsl, readers, aggregators etc.
 import com.salesforce.op._
 import com.salesforce.op.readers._
 import com.salesforce.op.features._
