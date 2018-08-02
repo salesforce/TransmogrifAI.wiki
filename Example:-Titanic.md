@@ -11,8 +11,7 @@ The code starts off by describing the schema of the data via a case class:
 
 ```scala
 // Passenger data schema
-case class Passenger
-(
+case class Passenger(
   id: Int,
   survived: Int,
   pClass: Option[Int],
@@ -51,41 +50,30 @@ import com.salesforce.op.features.types._
 import com.salesforce.op._
 
 // Define features using the OP types based on the data
-val survived = FeatureBuilder.RealNN[Passenger]
-    .extract(_.survived.toRealNN).asResponse
+val survived = FeatureBuilder.RealNN[Passenger].extract(_.survived.toRealNN).asResponse
 
-val pClass = FeatureBuilder.PickList[Passenger]
-    .extract(_.pClass.map(_.toString).toPickList).asPredictor
+val pClass = FeatureBuilder.PickList[Passenger].extract(_.pClass.map(_.toString).toPickList).asPredictor
 
-val name = FeatureBuilder.Text[Passenger]
-    .extract(_.name.toText).asPredictor
+val name = FeatureBuilder.Text[Passenger].extract(_.name.toText).asPredictor
 
-val sex = FeatureBuilder.PickList[Passenger]
-    .extract(_.sex.map(_.toString).toPickList).asPredictor
+val sex = FeatureBuilder.PickList[Passenger].extract(_.sex.map(_.toString).toPickList).asPredictor
 
-val age = FeatureBuilder.RealNN[Passenger]
-    .extract(_.age.toRealNN).asPredictor
+val age = FeatureBuilder.RealNN[Passenger].extract(_.age.toRealNN).asPredictor
 
-val sibSp = FeatureBuilder.Integral[Passenger]
-    .extract(_.sibSp.toIntegral).asPredictor
+val sibSp = FeatureBuilder.Integral[Passenger].extract(_.sibSp.toIntegral).asPredictor
 
-val parCh = FeatureBuilder.Integral[Passenger]
-    .extract(_.parCh.toIntegral).asPredictor
+val parCh = FeatureBuilder.Integral[Passenger].extract(_.parCh.toIntegral).asPredictor
 
-val ticket = FeatureBuilder.PickList[Passenger]
-    .extract(_.ticket.map(_.toString).toPickList).asPredictor
+val ticket = FeatureBuilder.PickList[Passenger].extract(_.ticket.map(_.toString).toPickList).asPredictor
 
-val fare = FeatureBuilder.Real[Passenger]
-    .extract(_.fare.toReal).asPredictor
+val fare = FeatureBuilder.Real[Passenger].extract(_.fare.toReal).asPredictor
 
-val cabin = FeatureBuilder.PickList[Passenger]
-    .extract(_.cabin.map(_.toString).toPickList).asPredictor
+val cabin = FeatureBuilder.PickList[Passenger].extract(_.cabin.map(_.toString).toPickList).asPredictor
 
-val embarked = FeatureBuilder.PickList[Passenger]
-    .extract(_.embarked.map(_.toString).toPickList).asPredictor
+val embarked = FeatureBuilder.PickList[Passenger].extract(_.embarked.map(_.toString).toPickList).asPredictor
 ```
 
-Now that the raw features have been defined, we go ahead and define how we would like to manipulate them via Stages ([Transformers](Developer-Guide#transformers) and [Estimators](Using-OP#estimators)). An TransmogrifAI Stage takes one or more Features, and returns a new Feature. TransmogrifAI provides numerous handy short cuts for specifying common feature manipulations. For basic arithmetic operations, you can just use “+”, “-”, “*” and “/”. In addition, shortcuts like “normalize”, “pivot” and “map” are also available.
+Now that the raw features have been defined, we go ahead and define how we would like to manipulate them via Stages ([Transformers](Developer-Guide#transformers) and [Estimators](Using-OP#estimators)). An TransmogrifAI Stage takes one or more Features, and returns a new Feature. TransmogrifAI provides numerous handy short cuts for specifying common feature manipulations. For basic arithmetic operations, you can just use "+", "-", "*" and "/". In addition, shortcuts like "normalize", "pivot" and "map" are also available.
 
 ```scala
 val familySize = sibSp + parCh + 1
@@ -98,24 +86,24 @@ val normedAge = age.zNormalize()
 val pivotedSex = sex.pivot() 
 
 // divide age into adult and child
-val ageGroup = age.map[PickList](_.value.map(v => if (v > 18) "adult" else 
-    "child").toPickList)
+val ageGroup = age.map[PickList](_.value.map(v => if (v > 18) "adult" else "child").toPickList)
 ```
 
 The above notation is short-hand for the following, more formulaic way of invoking TransmogrifAI Stages:
 
 ```scala
-val normedAge: Feature[Numeric] = new NormalizeEstimator().setInput(age).getOutput
-val pivotedSex: Feature[Vector] = new PivotEstimator().setInput(sex).getOutput
+val normedAge: FeatureLike[Numeric] = new NormalizeEstimator().setInput(age).getOutput
+val pivotedSex: FeatureLike[Vector] = new PivotEstimator().setInput(sex).getOutput
 ```
 See [“Creating Shortcuts for Transformers and Estimators” ](Developer-Guide#creating-shortcuts-for-transformers-and-estimators) for more documentation on how shortcuts for stages can be created.
 We now define a Feature of type Vector, that is a vector representation of all the features we would like to use as predictors in our workflow.
 
 ```scala
-val passengerFeatures : Feature[Vector] = Seq(
+val passengerFeatures: FeatureLike[Vector] = Seq(
    pClass, name, sex, age, sibSp, parCh, ticket,
-   cabin, embarked, familySize, estimatedCostOfTickets,normedAge
-   pivotedSex, ageGroup).transmogrify()
+   cabin, embarked, familySize, estimatedCostOfTickets, normedAge
+   pivotedSex, ageGroup
+).transmogrify()
 ```
 
 The ```.transmogrify()``` shortcut is a special AutoML Estimator that applies a default set of transformations to all the specified inputs and combines them into a single vector. This is in essence the [automatic feature engineering Stage](AutoML-Stages#vectorizers) of TransmogrifAI. This stage can be discarded in favor of hand-tuned feature engineering and manual vector creation followed by combination using the VectorsCombiner Transformer (short-hand ```Seq(....).combine()```) if the user desires to have complete control over feature engineering.
@@ -133,8 +121,7 @@ Finally, the OPLogisticRegression Estimator is applied to derive a new triplet o
 // Define the model we want to use (here a simple logistic regression) and get the resulting output
 import com.salesforce.op.stages.impl.classification.OpLogisticRegression
 
-val (prediction, rawPrediction, prob) =
-    new OpLogisticRegression().setInput(survived, finalFeatures).getOutput
+val (prediction, rawPrediction, prob) = new OpLogisticRegression().setInput(survived, finalFeatures).getOutput
 ```
 We could alternatively have used the [ModelSelector](AutoML-Stages#modelselectors) — another powerful AutoML Estimator that automatically tries out a variety of different classification algorithms and then selects the best one.
 
@@ -148,8 +135,7 @@ val trainDataReader = DataReaders.Simple.csvCase[Passenger](
       key = _.id.toString  // identifier for entity being modeled
 )   
 
-val workflow = new OpWorkflow().setResultFeatures(survived, rawPrediction, prob, prediction)
-  .setReader(trainDataReader)
+val workflow = new OpWorkflow().setResultFeatures(survived, rawPrediction, prob, prediction).setReader(trainDataReader)
 ```
 
 When we now call 'train' on this workflow, it automatically computes and executes the entire DAG of Stages needed to compute the features ```survived, prediction, rawPrediction```, and ```prob```, fitting all the estimators on the training data in the process. Calling ```score``` on the fitted workflow then transforms the underlying training data to produce a DataFrame with the all the features manifested. The ```score``` method can optionally be passed an evaluator that produces metrics. 
