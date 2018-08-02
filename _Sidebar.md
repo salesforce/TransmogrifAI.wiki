@@ -1,14 +1,14 @@
 * [About](Home)
 * [Installation](Installation)
-* QuickStart
-  * [Running from spark-shell](Running-Optimus-Prime-from-spark-shell)
-  * [Optional: Bootstrap Your First Project](Bootstrap-Your-First-Project)
-* Examples
+* QuickStart Examples
   * [Titanic Binary Classification](Example%3A-Titanic)
   * [Iris MultiClass Classification](Iris-MultiClass-Classification)
   * [Boston Regression](Boston-Regression)
   * [Aggregations and Joins](Example%3A-Time-Series-Aggregates-and-Joins)
   * [Conditional Aggregation](Example%3A-Conditional-Aggregation)
+* Alternative Ways of Running
+  * [Running from spark-shell](Running-Optimus-Prime-from-spark-shell)
+  * [Optional: Bootstrap Your First Project](Bootstrap-Your-First-Project)
 * [Motivation](Motivation)
 * [Overview and Abstractions](Overview-and-Abstractions)
 * [Contributing](Contributing)
