@@ -20,6 +20,6 @@ Import optimus prime:
 import com.salesforce.op._
 ```
 
-Now follow along with the rest of the code from the Titanic example found [here](https://github.salesforceiq.com/einstein/optimus-prime/wiki/Example:-Titanic).
+Now follow along with the rest of the code from the Titanic example found [here](wiki/Example:-Titanic).
 
 
