@@ -13,13 +13,13 @@ TransmogrifAI is compatible with Spark 2.3.1 and Scala 2.11.
 ### Guiding Principles 
 
 **Automation**:
-Optimus Prime has numerous Estimators (algorithms) that make use of Optimus Prime feature types to automate feature engineering, feature selection, and model selection. Using these together with Optimus Prime code-gen tools, the time taken to develop a very good model can be reduced from **several weeks** to **a couple of hours**!
+TransmogrifAI has numerous Estimators (algorithms) that make use of TransmogrifAI feature types to automate feature engineering, feature selection, and model selection. Using these together with TransmogrifAI code-gen tools, the time taken to develop a very good model can be reduced from **several weeks** to **a couple of hours**!
 
 **Modularity and reuse**:
-Optimus Prime enforces a strict separation between ML workflow definitions and data manipulation, ensuring that code written using Optimus Prime is inherently modular and reusable. 
+TransmogrifAI enforces a strict separation between ML workflow definitions and data manipulation, ensuring that code written using TransmogrifAI is inherently modular and reusable.
 
 **Compile-time type safety**:
-Machine learning workflows built using Optimus Prime are strongly typed. This means developers get to enjoy the many benefits of compile-time type safety, including code completion during development and fewer runtime errors. Workflows no longer fail several hours into model training because you tried to divide two strings! 
+Machine learning workflows built using TransmogrifAI are strongly typed. This means developers get to enjoy the many benefits of compile-time type safety, including code completion during development and fewer runtime errors. Workflows no longer fail several hours into model training because you tried to divide two strings!
 
 **Transparency**:
-The type-safe nature of Optimus Prime ensures increased transparency around inputs and outputs at every stage of your machine learning workflow. This in turn greatly reduces the amount of tribal knowledge that inevitably tends to accumulate around any sufficiently complex machine learning workflow.  
+The type-safe nature of TransmogrifAI ensures increased transparency around inputs and outputs at every stage of your machine learning workflow. This in turn greatly reduces the amount of tribal knowledge that inevitably tends to accumulate around any sufficiently complex machine learning workflow.

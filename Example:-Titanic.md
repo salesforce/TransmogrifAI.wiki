@@ -1,4 +1,4 @@
-Here we describe a very simple Optimus Prime workflow for predicting survivors in the often-cited Titanic dataset. The code for building and applying the Titanic model can be found here: [Titanic Code](https://github.com/salesforce/op/blob/master/helloworld/src/main/scala/com/salesforce/hw/OpTitanicSimple.scala), and the data can be found here: [Titanic Data](https://github.com/salesforce/op/blob/master/helloworld/src/main/resources/TitanicDataset/TitanicPassengersTrainData.csv).
+Here we describe a very simple TransmogrifAI workflow for predicting survivors in the often-cited Titanic dataset. The code for building and applying the Titanic model can be found here: [Titanic Code](https://github.com/salesforce/op/blob/master/helloworld/src/main/scala/com/salesforce/hw/OpTitanicSimple.scala), and the data can be found here: [Titanic Data](https://github.com/salesforce/op/blob/master/helloworld/src/main/resources/TitanicDataset/TitanicPassengersTrainData.csv).
 
 Let's break down what's happening. You can run this code as follows:
 ```
@@ -38,7 +38,7 @@ val conf = new SparkConf().setAppName("TitanicPrediction")
 implicit val spark = SparkSession.builder.config(conf).getOrCreate()
 ```
 
-We then define the set of raw features that we would like to extract from the data. The raw features are defined using [FeatureBuilders](Developer-Guide#featurebuilders), and are strongly typed. Optimus Prime supports the following basic feature types: Text, Numeric, Vector, List , Set, Map. In addition it supports many specific feature types which extend these base types: Email extends Text, Integral, Real and Binary extend Numeric, Currency and Percentage extend Real. For a complete view of the types supported see the [Type Hierarchy and Automatic Feature Engineering](Using-OP#type-hierarchy-and-automatic-feature-engineering) section in the Documentation.
+We then define the set of raw features that we would like to extract from the data. The raw features are defined using [FeatureBuilders](Developer-Guide#featurebuilders), and are strongly typed. TransmogrifAI supports the following basic feature types: Text, Numeric, Vector, List , Set, Map. In addition it supports many specific feature types which extend these base types: Email extends Text, Integral, Real and Binary extend Numeric, Currency and Percentage extend Real. For a complete view of the types supported see the [Type Hierarchy and Automatic Feature Engineering](Using-OP#type-hierarchy-and-automatic-feature-engineering) section in the Documentation.
 
 Basic FeatureBuilders will be created for you if you use the OP CLI to bootstrap your project as described [here](Bootstrap-Your-First-Project). However, it is often useful to edit this code to customize feature generation and take full advantage of the Feature types available (selecting the appropriate type will improve automatic feature engineering steps). 
 
@@ -85,7 +85,7 @@ val embarked = FeatureBuilder.PickList[Passenger]
     .extract(_.embarked.map(_.toString).toPickList).asPredictor
 ```
 
-Now that the raw features have been defined, we go ahead and define how we would like to manipulate them via Stages ([Transformers](Developer-Guide#transformers) and [Estimators](Using-OP#estimators)). An Optimus Prime Stage takes one or more Features, and returns a new Feature. Optimus Prime provides numerous handy short cuts for specifying common feature manipulations. For basic arithmetic operations, you can just use “+”, “-”, “*” and “/”. In addition, shortcuts like “normalize”, “pivot” and “map” are also available.
+Now that the raw features have been defined, we go ahead and define how we would like to manipulate them via Stages ([Transformers](Developer-Guide#transformers) and [Estimators](Using-OP#estimators)). An TransmogrifAI Stage takes one or more Features, and returns a new Feature. TransmogrifAI provides numerous handy short cuts for specifying common feature manipulations. For basic arithmetic operations, you can just use “+”, “-”, “*” and “/”. In addition, shortcuts like “normalize”, “pivot” and “map” are also available.
 
 ```scala
 val familySize = sibSp + parCh + 1
@@ -102,7 +102,7 @@ val ageGroup = age.map[PickList](_.value.map(v => if (v > 18) "adult" else
     "child").toPickList)
 ```
 
-The above notation is short-hand for the following, more formulaic way of invoking Optimus Prime Stages:
+The above notation is short-hand for the following, more formulaic way of invoking TransmogrifAI Stages:
 
 ```scala
 val normedAge: Feature[Numeric] = new NormalizeEstimator().setInput(age).getOutput
@@ -118,9 +118,9 @@ val passengerFeatures : Feature[Vector] = Seq(
    pivotedSex, ageGroup).transmogrify()
 ```
 
-The ```.transmogrify()``` shortcut is a special AutoML Estimator that applies a default set of transformations to all the specified inputs and combines them into a single vector. This is in essence the [automatic feature engineering Stage](AutoML-Stages#vectorizers) of Optimus Prime. This stage can be discarded in favor of hand-tuned feature engineering and manual vector creation followed by combination using the VectorsCombiner Transformer (short-hand ```Seq(....).combine()```) if the user desires to have complete control over feature engineering.
+The ```.transmogrify()``` shortcut is a special AutoML Estimator that applies a default set of transformations to all the specified inputs and combines them into a single vector. This is in essence the [automatic feature engineering Stage](AutoML-Stages#vectorizers) of TransmogrifAI. This stage can be discarded in favor of hand-tuned feature engineering and manual vector creation followed by combination using the VectorsCombiner Transformer (short-hand ```Seq(....).combine()```) if the user desires to have complete control over feature engineering.
 
-The next stage applies another powerful AutoML Estimator — the [SanityChecker](AutoML-Stages#sanitychecker). The SanityChecker applies a variety of statistical tests to the data based on Feature types and discards predictors that are indicative of label leakage or that show little to no predictive power. This is in essence the automatic feature selection Stage of Optimus Prime:
+The next stage applies another powerful AutoML Estimator — the [SanityChecker](AutoML-Stages#sanitychecker). The SanityChecker applies a variety of statistical tests to the data based on Feature types and discards predictors that are indicative of label leakage or that show little to no predictive power. This is in essence the automatic feature selection Stage of TransmogrifAI:
 
 ```scala
 // Optionally check the features with a sanity checker

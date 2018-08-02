@@ -1,4 +1,4 @@
-This page lists recommendations and requirements for how to best contribute to Octopus Prime. We strive to obey these as best as possible. As always, thanks for contributing – we hope these guidelines make it easier and shed some light on our approach and processes.
+This page lists recommendations and requirements for how to best contribute to TransmogrifAI. We strive to obey these as best as possible. As always, thanks for contributing – we hope these guidelines make it easier and shed some light on our approach and processes.
 
 # Issues, requests & ideas
 
@@ -7,7 +7,7 @@ Use [Issues](https://github.com/salesforce/op/issues) page to submit issues, enh
 # Contributing
 
 1. **Search** for an existing issue. If none exists, create a new issue so that other contributors can keep track of what you are trying to add/fix and offer suggestions (or let you know if there is already an effort in progress).
-2. **Fork** the Octopus Prime repo.
+2. **Fork** the TransmogrifAI repo.
 3. **Clone** the forked repo to your machine.
 4. **Commit** changes to your own branch.
 5. **Push** your work back up to your fork.
