@@ -1,6 +1,3 @@
-We provide a convenient way to bootstrap you first project with Optimus Prime using the OP CLI.
-As an illustration, let's generate a binary classification model with the Titanic passenger data.
-
 ### Prerequisites
 * Java 1.8
 * Spark 2.2.1 - [Download](https://spark.apache.org/downloads.html), unzip it and then set an environment variable: `export SPARK_HOME=<SPARK_FOLDER>`
