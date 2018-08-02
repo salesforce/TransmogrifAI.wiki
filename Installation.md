@@ -1,6 +1,6 @@
 ### Prerequisites
 * Java 1.8
-* Spark 2.2.1 - [Download](https://spark.apache.org/downloads.html), unzip it and then set an environment variable: `export SPARK_HOME=<SPARK_FOLDER>`
+* Spark 2.3.1 - [Download](https://spark.apache.org/downloads.html), unzip it and then set an environment variable: `export SPARK_HOME=<SPARK_FOLDER>`
 
 ### Quick Start
 Clone the Optimus Prime repo:
