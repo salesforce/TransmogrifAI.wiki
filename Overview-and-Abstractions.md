@@ -1,6 +1,6 @@
 TransmogrifAI is designed to simplify the creation of machine learning workflows. To this end we have created an abstraction for creating and running machine learning workflows. The abstraction is made up of Features, Stages, Workflows and Readers which interact as shown in the diagram below.
 
-![TransmogrifAI Overview](https://github.com/salesforce/op/raw/master/resources/AbstractionDiagram-cropped.png)
+![TransmogrifAI Overview](https://github.com/salesforce/TransmogrifAI/raw/master/resources/AbstractionDiagram-cropped.png)
 
 **Features**: The primary abstraction that users of TransmogrifAI interact with are Features. Features are essentially type-safe pointers to data columns with additional metadata built in. Features are the elements which users manipulate and interact with in order to define all steps in the machine learning workflow. In our abstraction Features are acted on by Stages in order to produce new Features. Part of the metadata contained in Features is strict type information about the column. This is used both to determine which Stages *can* be called on a given Feature and which Stages *should* be called when automatic feature engineering Stages are used. Because the output of every Stage is a Feature or set of Features, any sequence of type safe operations can be strung together to create a machine learning workflow.
 
