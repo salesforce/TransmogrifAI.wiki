@@ -1,4 +1,4 @@
-We provide a convenient way to bootstrap you first project with TransmogrifAI using the CLI.
+We provide a convenient way to bootstrap you first project with TransmogrifAI using the OP CLI.
 As an illustration, let's generate a binary classification model with the Titanic passenger data.
 
 ### Prerequisites
