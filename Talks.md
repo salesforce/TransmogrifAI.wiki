@@ -4,3 +4,5 @@
 * [When all the world’s data scientists are just not enough](https://atscaleconference.com/videos/when-all-the-worlds-data-scientists-are-just-not-enough/), Shubha Nabar, The @Scale Conference, 2017
 * [Low Touch Machine Learning](https://www.youtube.com/watch?v=PKTvo9X9Sjg), Leah McGuire, Spark Summit 2017
 * [Fantastic ML apps and how to build them](https://www.youtube.com/watch?v=J5YNiaZbUJI), Matthew Tovbin, Scale By The Bay 2017, [Slides](https://www.slideshare.net/MatthewTovbin/fantastic-ml-apps-and-how-to-build-them)
+* [AutoML: The Assembly Line of Machine Learning](http://www.dataengconf.com/automl-the-assembly-line-of-machine-learning), Mayukh Bhaowal, DataEngConf, 2018
+* [Implementing AutoML Techniques at Salesforce Scale](https://vimeo.com/274420096), Matthew Tovbin, Spark+AI Summit, 2018
