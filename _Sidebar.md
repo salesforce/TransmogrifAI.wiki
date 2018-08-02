@@ -16,7 +16,7 @@
   * [Transmogrifier](AutoML-Stages#vectorizers-and-transmogrification)
   * [SanityChecker](AutoML-Stages#sanitychecker)
   * [ModelSelectors](AutoML-Stages#modelselectors)
-* [Optimus Prime FAQ](Optimus-Prime-FAQ)
+* [FAQ](FAQ)
 * [Talks](Talks)
 * [Developer Guide](Developer-Guide)
   * [Features](Developer-Guide#features)
