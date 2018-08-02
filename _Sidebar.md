@@ -1,6 +1,5 @@
 * [About](Home)
 * [Motivation](Motivation)
-* [Contributing](Contributing)
 * [Overview and Abstractions](Overview-and-Abstractions)
 * QuickStart
   * [Running from spark-shell](Running-Optimus-Prime-from-spark-shell)
@@ -11,6 +10,7 @@
   * [Boston Regression](Boston-Regression)
   * [Aggregations and Joins](Example%3A-Time-Series-Aggregates-and-Joins)
   * [Conditional Aggregation](Example%3A-Conditional-Aggregation)
+* [Contributing](Contributing)
 * [AutoML Stages](AutoML-Stages)
   * [Transmogrifier](AutoML-Stages#vectorizers-and-transmogrification)
   * [RawFeatureFilter](AutoML-Stages#rawfeaturefilter)
