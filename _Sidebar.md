@@ -1,4 +1,5 @@
 * [About](Home)
+* [Motivation](Motivation)
 * [Contributing](Contributing)
 * [Overview and Abstractions](Overview-and-Abstractions)
 * QuickStart
