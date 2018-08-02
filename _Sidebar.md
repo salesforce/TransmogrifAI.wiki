@@ -12,7 +12,7 @@
 * [Motivation](Motivation)
 * [Overview and Abstractions](Overview-and-Abstractions)
 * [Contributing](Contributing)
-* [AutoML Stages](AutoML-Stages)
+* [AutoML Capabilities](AutoML-Stages)
   * [Transmogrifier](AutoML-Stages#vectorizers-and-transmogrification)
   * [RawFeatureFilter](AutoML-Stages#rawfeaturefilter)
   * [SanityChecker](AutoML-Stages#sanitychecker)
