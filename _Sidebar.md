@@ -19,7 +19,7 @@
   * [ModelSelectors](AutoML-Stages#modelselectors)
 * [Optimus Prime FAQ](Optimus-Prime-FAQ)
 * [Talks](Talks)
-* [Using OP](Using-OP)
+* [Developer Guide for OP](Developer Guide for OP)
   * [Features](Using-OP#features)
     * [Type Hierarchy and Automatic Feature Engineering](Using-OP#type-hierarchy-and-automatic-feature-engineering)
     * [Feature Creation](Using-OP#feature-creation)
