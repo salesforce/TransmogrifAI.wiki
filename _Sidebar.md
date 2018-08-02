@@ -2,7 +2,7 @@
 * QuickStart
   * [Installation](Installation)
   * [Running from spark-shell](Running-Optimus-Prime-from-spark-shell)
-  * [Bootstrap Your First Project](Bootstrap-Your-First-Project)
+  * [Optional: Bootstrap Your First Project](Bootstrap-Your-First-Project)
 * Examples
   * [Titanic Binary Classification](Example%3A-Titanic)
   * [Iris MultiClass Classification](Iris-MultiClass-Classification)
