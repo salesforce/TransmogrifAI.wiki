@@ -25,14 +25,14 @@ The transmogrify shortcut will sort the features by type and apply appropriate t
 
 Of course if you want to manually perform these or other transformations you can simply specify the steps for each feature and use the VectorsCombiner Transformer to manually combine your final features. However, this gives developers the option of using default type specific feature engineering.
 
-## 4) What other AutoML functionality does OP provide? 
+## 4) What other AutoML functionality does TransmogrifAI provide? 
 
 Look at the [AutoML Stages](AutoML-Stages) section for a complete list of the powerful AutoML estimators that OP provides. In a nutshell, they are Vectorizer for automatic feature engineering, SanityChecker for data cleaning and automatic feature selection, and ModelSelectors for different classes of problems for automatic model selection.
 
 ## 5) What imports do I need for OP to work?
 
 ```scala
-// All the OP functionality: feature types, feature builders, feature dsl, readers, aggregators etc.
+// All the TransmogrifAI functionality: feature types, feature builders, feature dsl, readers, aggregators etc.
 import com.salesforce.op._
 import com.salesforce.op.readers._
 import com.salesforce.op.features._
