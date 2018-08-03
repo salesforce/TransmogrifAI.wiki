@@ -3,8 +3,8 @@ In this example, we will walk you through some of the powerful tools OP has for 
 In this example, we would like to build a training data set from two different tables -- a table of Email Sends, and a table of Email Clicks. The following case classes describe the schemas of the two tables:
 
 ```scala
-   case class Click(clickId: Int, userId: Int, emailId: Int, timeStamp: String)
-   case class Send(sendId: Int, userId: Int, emailId: Int, timeStamp: String)
+case class Click(clickId: Int, userId: Int, emailId: Int, timeStamp: String)
+case class Send(sendId: Int, userId: Int, emailId: Int, timeStamp: String)
 ```
 
 The goal is to build a model that will predict the number of times a user will click on emails on day ```x+1```, given his click behavior in the lead-up to day ```x```. The ideal training dataset would be constructed by taking a certain point in time as a reference point. And then for every user in the tables, computing a response that is the number of times the user clicked on an email within a day of that reference point. The features for every user would be computed by aggregating his click behavior up until that reference point. 
@@ -14,23 +14,23 @@ Unlike the previous examples, these tables represent events -- a single user may
 OP provides an easy way for us to define these aggregate features. Using a combination of FeatureBuilders and Aggregate Readers. Let's start with the readers. We define two readers for the two different tables as follows:
 
 ```scala
-    val clicksReader = DataReaders.Aggregate.csvCase[Click](
-      path = Some("src/main/resources/EmailDataset/Clicks.csv"),
-      key = _.userId.toString,
-      aggregateParams = AggregateParams(
-        timeStampFn = Some[Click => Long](c => formatter.parseDateTime(c.timeStamp).getMillis),
-        cutOffTime = CutOffTime.DDMMYYYY("04092017")
-      )
-    )
+val clicksReader = DataReaders.Aggregate.csvCase[Click](
+   path = Some("src/main/resources/EmailDataset/Clicks.csv"),
+   key = _.userId.toString,
+   aggregateParams = AggregateParams(
+      timeStampFn = Some[Click => Long](c => formatter.parseDateTime(c.timeStamp).getMillis),
+      cutOffTime = CutOffTime.DDMMYYYY("04092017")
+   )
+)
 
-    val sendsReader = DataReaders.Aggregate.csvCase[Send](
-      path = Some("src/main/resources/EmailDataset/Sends.csv"),
-      key = _.userId.toString,
-      aggregateParams = AggregateParams(
-        timeStampFn = Some[Send => Long](s => formatter.parseDateTime(s.timeStamp).getMillis),
-        cutOffTime = CutOffTime.DDMMYYYY("04092017")
-      )
-    )
+val sendsReader = DataReaders.Aggregate.csvCase[Send](
+   path = Some("src/main/resources/EmailDataset/Sends.csv"),
+   key = _.userId.toString,
+   aggregateParams = AggregateParams(
+      timeStampFn = Some[Send => Long](s => formatter.parseDateTime(s.timeStamp).getMillis),
+      cutOffTime = CutOffTime.DDMMYYYY("04092017")
+   )
+)
 ```
 
 There are a few different parameters of interest in these readers: 
@@ -42,17 +42,17 @@ All predictors will be aggregated from records up until the ```cutOffTime```, an
 Now let's look at how the predictors and response variables are defined. In this example, we define two aggregate predictors using OP's FeatureBuilders:
 
 ```scala    
-   val numClicksYday = FeatureBuilder.RealNN[Click]
-      .extract(click => 1.toRealNN)
-      .aggregate(SumRealNN)
-      .window(Duration.standardDays(1))
-      .asPredictor
+val numClicksYday = FeatureBuilder.RealNN[Click]
+    .extract(click => 1.toRealNN)
+    .aggregate(SumRealNN)
+    .window(Duration.standardDays(1))
+    .asPredictor
 
-    val numSendsLastWeek = FeatureBuilder.RealNN[Send]
-      .extract(send => 1.toRealNN)
-      .aggregate(SumRealNN)
-      .window(Duration.standardDays(7))
-      .asPredictor
+val numSendsLastWeek = FeatureBuilder.RealNN[Send]
+    .extract(send => 1.toRealNN)
+    .aggregate(SumRealNN)
+    .window(Duration.standardDays(7))
+    .asPredictor
 ```
 Here ```numClicksYday``` is a non-nullable real predictor, extracted from the Clicks table, by mapping each click to a ```1```, then aggregating for each key of the Click table by summing up the ```1's``` that occur in a 1 day window before the ```cutOffTime``` specified in the ```clicksReader```. 
 
