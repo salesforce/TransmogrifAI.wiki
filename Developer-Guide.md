@@ -73,7 +73,7 @@ private[op] case class Feature[O <: FeatureType]
 
 The FeatureType associated with each  Feature (`Feature[O <: FeatureType]`) must be part of our FeatureType hierarchy. When features are defined with a specific type (e.g. Email rather than Text), that type determines which Stages can be applied to the feature. In addition, OP can use this type information to automatically apply appropriate feature engineering manipulations (e.g. split Emails and pivot out the top K domains). This means that rather than specifying all manipulations necessary for each feature type the user can simply use the `.transmogrify()` method on all input features. Of course specific feature engineering is also possible and can be used in combination with automatic type specific transformations.
 
-The FeatureType hierarchy of OP is shown below:
+The FeatureType hierarchy of TransmogrifAI is shown below:
 ![OP Type hierarchy](https://github.com/salesforce/TransmogrifAI/raw/master/resources/OP-Type-Hierarchy.png)
 
 
