@@ -61,44 +61,44 @@ Similarly, ```numSendsLastWeek``` is obtained by aggregating for each key of the
 The response variable on the other hand, is obtained by aggregating all the clicks that occur in a 1 day window following the ```cutOffTime``` specified in the ```clicksReader```:
 
 ```scala
-   val numClicksTomorrow = FeatureBuilder.RealNN[Click]
-      .extract(click => 1.toRealNN)
-      .aggregate(SumRealNN)
-      .window(Duration.standardDays(1))
-      .asResponse
+val numClicksTomorrow = FeatureBuilder.RealNN[Click]
+    .extract(click => 1.toRealNN)
+    .aggregate(SumRealNN)
+    .window(Duration.standardDays(1))
+    .asResponse
 ```
 
 Now we can also create a predictor from the combination of the clicks and sends predictors as follows:
 
 ```scala
-    // .alias ensures that the resulting dataframe column name is 'ctr'
-    // and not the default transformed feature name
-    val ctr = (numClicksYday / (numSendsLastWeek + 1)).alias
+// .alias ensures that the resulting dataframe column name is 'ctr'
+// and not the default transformed feature name
+val ctr = (numClicksYday / (numSendsLastWeek + 1)).alias
 ```
 
 In order to materialize all of these predictors and response variables, we can add them to a workflow with the appropriate readers:
 
 ```scala
-    // fit the workflow to the data
-    val workflowModel = new OpWorkflow()
-      .setReader(sendsReader.leftOuterJoin(clicksReader))
-      .setResultFeatures(numClicksYday, numClicksTomorrow, numSendsLastWeek, ctr)
-      .train()
+// fit the workflow to the data
+val workflowModel = new OpWorkflow()
+    .setReader(sendsReader.leftOuterJoin(clicksReader))
+    .setResultFeatures(numClicksYday, numClicksTomorrow, numSendsLastWeek, ctr)
+    .train()
 
-    // materialize the features
-    val dataFrame = workflowModel.score()
+// materialize the features
+val dataFrame = workflowModel.score()
 ```
 
 Note that the reader for the workflow is a joined reader, obtained by joining the ```sendsReader``` with the ```clicksReader```. The joined reader deals with nulls in the two tables appropriately:
 
 ```scala
-    dataFrame.show()
+dataFrame.show()
 
-    +---+---+-----------------+-------------+----------------+
-    |ctr|key|numClicksTomorrow|numClicksYday|numSendsLastWeek|
-    +---+---+-----------------+-------------+----------------+
-    |0.0|789|             null|         null|             1.0|
-    |0.0|456|              1.0|          0.0|             0.0|
-    |1.0|123|              1.0|          2.0|             1.0|
-    +---+---+-----------------+-------------+----------------+
++---+---+-----------------+-------------+----------------+
+|ctr|key|numClicksTomorrow|numClicksYday|numSendsLastWeek|
++---+---+-----------------+-------------+----------------+
+|0.0|789|             null|         null|             1.0|
+|0.0|456|              1.0|          0.0|             0.0|
+|1.0|123|              1.0|          2.0|             1.0|
++---+---+-----------------+-------------+----------------+
 ```
