@@ -6,7 +6,7 @@ Use TransmogrifAI if you need a machine learning library to:
 * Rapidly train good quality machine learnt models with **minimal hand tuning**
 * Build modular, reusable, strongly typed machine learning workflows
 
-TransmogrifAI is compatible with Spark 2.3.1 and Scala 2.11.
+TransmogrifAI is compatible with Spark 2.2.x and Scala 2.11.
  
 ----
 
