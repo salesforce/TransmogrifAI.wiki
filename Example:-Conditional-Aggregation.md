@@ -5,21 +5,27 @@ In the previous [example](Example%3A-Time-Series-Aggregates-and-Joins), we showe
 Let's start once again by looking at the reader. The web visit data is described by the following case class:
 
 ```scala
-case class WebVisit(userId: String, url: String, productId: Option[Int], price: Option[Double], timestamp: String)
+case class WebVisit(
+    userId: String,
+    url: String,
+    productId: Option[Int],
+    price: Option[Double],
+    timestamp: String
+)
 ``` 
 
 We read this data using a Conditional Aggregate Reader:
 
 ```scala
-    val visitsReader = DataReaders.Conditional.csvCase[WebVisit](
-      path = Some("src/main/resources/WebVisitsDataset/WebVisits.csv"),
-      key = _.userId,
-      conditionalParams = ConditionalParams(
+val visitsReader = DataReaders.Conditional.csvCase[WebVisit](
+    path = Some("src/main/resources/WebVisitsDataset/WebVisits.csv"),
+    key = _.userId,
+    conditionalParams = ConditionalParams(
         timeStampFn = visit => formatter.parseDateTime(visit.timestamp).getMillis,
         targetCondition = _.url == "http://www.amazon.com/SaveBig",
         dropIfTargetConditionNotMet = true
-      )
     )
+)
 ```
 
 Once again, there are a few different parameters of note in this reader. 
@@ -32,40 +38,40 @@ The predictor and response variables are specified as before:
 
 
 ```scala
-    val numVisitsWeekPrior = FeatureBuilder.RealNN[WebVisit]
-      .extract(visit => 1.toRealNN)
-      .aggregate(SumRealNN)
-      .window(Duration.standardDays(7))
-      .asPredictor
+val numVisitsWeekPrior = FeatureBuilder.RealNN[WebVisit]
+    .extract(visit => 1.toRealNN)
+    .aggregate(SumRealNN)
+    .window(Duration.standardDays(7))
+    .asPredictor
 
-    val numPurchasesNextDay = FeatureBuilder.RealNN[WebVisit]
-      .extract(visit => visit.productId.map{_ => 1D}.toRealNN)
-      .aggregate(SumRealNN)
-      .window(Duration.standardDays(1))
-      .asResponse
+val numPurchasesNextDay = FeatureBuilder.RealNN[WebVisit]
+    .extract(visit => visit.productId.map{_ => 1D}.toRealNN)
+    .aggregate(SumRealNN)
+    .window(Duration.standardDays(1))
+    .asResponse
 ```
 
 And finally, the predictors, response variables, and readers are all fed to a workflow and the training dataset is materialized:
 
 ```scala
-    val workflowModel = new OpWorkflow()
-      .setReader(visitsReader)
-      .setResultFeatures(numVisitsWeekPrior, numPurchasesNextDay)
-      .train()
+val workflowModel = new OpWorkflow()
+    .setReader(visitsReader)
+    .setResultFeatures(numVisitsWeekPrior, numPurchasesNextDay)
+    .train()
 
-    val dataFrame = workflowModel.score()
+val dataFrame = workflowModel.score()
 ```
 
 The OP workflow automatically identifies when the target condition was met for each key in the table, and aggregates the predictor and response variables for each appropriately:
 
 ```scala
-    dataFrame.show()
+dataFrame.show()
 
-    +------------------+-------------------+------------------+
-    |               key|numPurchasesNextDay|numVisitsWeekPrior|
-    +------------------+-------------------+------------------+
-    |xyz@salesforce.com|                1.0|               3.0|
-    |lmn@salesforce.com|                1.0|               0.0|
-    |abc@salesforce.com|                0.0|               1.0|
-    +------------------+-------------------+------------------+
++------------------+-------------------+------------------+
+|               key|numPurchasesNextDay|numVisitsWeekPrior|
++------------------+-------------------+------------------+
+|xyz@salesforce.com|                1.0|               3.0|
+|lmn@salesforce.com|                1.0|               0.0|
+|abc@salesforce.com|                0.0|               1.0|
++------------------+-------------------+------------------+
 ``` 
