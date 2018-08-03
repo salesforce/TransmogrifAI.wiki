@@ -29,7 +29,7 @@ Of course if you want to manually perform these or other transformations you can
 
 Look at the [AutoML Stages](AutoML-Stages) section for a complete list of the powerful AutoML estimators that OP provides. In a nutshell, they are Vectorizer for automatic feature engineering, SanityChecker for data cleaning and automatic feature selection, and ModelSelectors for different classes of problems for automatic model selection.
 
-## 5) What imports do I need for OP to work?
+## 5) What imports do I need for TransmogrifAI to work?
 
 ```scala
 // All the TransmogrifAI functionality: feature types, feature builders, feature dsl, readers, aggregators etc.
