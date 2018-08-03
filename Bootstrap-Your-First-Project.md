@@ -3,7 +3,7 @@ As an illustration, let's generate a binary classification model with the Titani
 
 ### Prerequisites
 * Install Java 1.8
-* Get Spark 2.3.1: [Download](https://spark.apache.org/downloads.html), unzip it and then set an environment variable: `export SPARK_HOME=<SPARK_FOLDER>`
+* Get Spark 2.2.x: [Download](https://spark.apache.org/downloads.html), unzip it and then set an environment variable: `export SPARK_HOME=<SPARK_FOLDER>`
 
 ### Quick Start
 Clone the TransmogrifAI repo:
