@@ -2,12 +2,11 @@ This page lists recommendations and requirements for how to best contribute to T
 
 # Issues, requests & ideas
 
-Use [Issues](https://github.com/salesforce/TransmogrifAI/issues) page to submit issues, enhancement requests and discuss ideas.
+Use GitHub [Issues](https://github.com/salesforce/TransmogrifAI/issues) page to submit issues, enhancement requests and discuss ideas.
 
 # Contributing
 
-1. **Search** for an existing issue. If none exists, create a new issue so that other contributors can keep track of what you are trying to add/fix and offer suggestions (or let you know if there is already an effort in progress).
-2. **Fork** the TransmogrifAI repo.
+1. **Ensure the bug/feature was not already reported** by searching on GitHub under [Issues](https://github.com/salesforce/TransmogrifAI/issues).  If none exists, create a new issue so that other contributors can keep track of what you are trying to add/fix and offer suggestions (or let you know if there is already an effort in progress).
 3. **Clone** the forked repo to your machine.
 4. **Commit** changes to your own branch.
 5. **Push** your work back up to your fork.
