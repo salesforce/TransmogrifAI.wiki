@@ -1,7 +1,7 @@
 ## Table Of Contents
 * [Features](Developer-Guide#features)
   * [Type Hierarchy and Automatic Feature Engineering](Developer-Guide#type-hierarchy-and-automatic-feature-engineering)
-  * [Skip Transmogrification](Developer-Guide#skip-transmogrification)
+    * [Skip Transmogrification](Developer-Guide#skip-transmogrification)
   * [Feature Creation](Developer-Guide#feature-creation)
   * [FeatureBuilders](Developer-Guide#featurebuilders)
 * [Stages](Developer-Guide#stages)
