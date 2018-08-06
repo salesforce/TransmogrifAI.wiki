@@ -1,6 +1,7 @@
 ## Table Of Contents
 * [Features](Developer-Guide#features)
   * [Type Hierarchy and Automatic Feature Engineering](Developer-Guide#type-hierarchy-and-automatic-feature-engineering)
+  * [Skip Transmogrification](Developer-Guide#skip-transmogrification)
   * [Feature Creation](Developer-Guide#feature-creation)
   * [FeatureBuilders](Developer-Guide#featurebuilders)
 * [Stages](Developer-Guide#stages)
@@ -76,6 +77,9 @@ The FeatureType associated with each  Feature (`Feature[O <: FeatureType]`) must
 The FeatureType hierarchy of TransmogrifAI is shown below:
 ![OP Type hierarchy](https://github.com/salesforce/TransmogrifAI/raw/master/resources/OP-Type-Hierarchy.png)
 
+### Skip Transmogrification
+
+Automatic feature engineering can be discarded altogether in favor of manual feature engineering and manual vector combination using the VectorsCombiner Transformer (short-hand ```.combine()```) if the user desires to have complete control over feature engineering.
 
 ### Feature Creation
 
