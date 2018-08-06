@@ -111,6 +111,71 @@ Stages are the actually manipulations performed on Features. Notice that some of
 
 ML algorithms, such as Logistic Regression, are examples of Estimators that when fitted to data produce a fitted Transformer (or Model -  which is just a Transformer that was produced by an Estimator). All Estimators and Transformers are used to produce new Features which can then be manipulated in turn by any Estimator or Transformer that accepts that Feature type as an input.
 
+### SanityChecker 
+
+You can override defaults in the sanity checker params like so:
+```scala
+// Add sanity checker estimator
+
+val checkedFeatures = new SanityChecker()
+      .setMaxCorrelation(.99)
+      .setMinVariance(0.00001)
+      .setCheckSample(1.0)
+      .setRemoveBadFeatures(true)
+      .setInput(label, features) // survived: response, passengerFeatures: transformed predictor features 
+      .getOutput()
+```
+After the Sanity Checker has been fitted, one can access the metadata 
+
+```scala
+val metadata = fittedWorkflow.getOriginStageOf(checkedFeatures).getMetadata()
+
+```
+
+The metadata contains a summary of the sanity checker and can be cast into a [case class](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/stages/impl/preparators/SanityCheckerMetadata.scala#L74) containing this info for easy use:
+
+```scala
+val summaryData = SanityCheckerSummary.fromMetadata(metadata.getSummaryMetadata())
+```
+
+The summary is composed as follows : 
+
+
+* “featureStatistics” (SummaryStatistics) : Descriptive statistics of the inputs (label and features) :
+    - “sampleFraction” (Double) : corresponds to the parameter `checkSample` of the sanity checker. It is the downsample fraction of the data.
+    - “count” (Double) : size of the dataset
+    - “variance” (Array[Double]) : variance of columns
+    - “mean” (Array[Double]) : mean of each column
+    - “min” (Array[Double]) : minimum of each column
+    - “max” (Array[Double]) : maximum of each column
+    - “numNull” (Array[Double]) : number of former missing elements for each column
+* “names” (Array[String]) : names of label and features columns
+* "dropped" (Array[String]) : names of the feature columns dropped
+* "correlationsWLabel" (Correlations) : info about valid correlation (i.e. non Nan) of features with the labels column :
+    - “values” (Array[Double]) : value of valid correlations features/label
+    - “featuresIn” (Array[String]) : name of feature columns with non Nan correlations
+* "correlationsWLabelIsNaN" (Array[String]) : names of the features that have a correlation of Nan with label column
+
+Here is an example how some of that information can be surfaced.
+```scala
+// Print all the features dropped by the sanity checker
+println(summaryData.dropped.toString())
+
+// Print all the features and their correlations with the label
+val Correlations(featuresIn, values) = summaryData.correlationsWLabel
+featuresIn.zip(values).foreach{case (name, value) => println(s"Feature: $name && Correlation: $value")}
+```
+
+In order to relate the statistics summary to the original parent features simply drop the first element of the stat (which corresponds to the label info) and zip it with the input column metadata. Similarly the input feature information can be used to get the history of dropped features using a filter on names:
+
+```scala
+val columnInfo = sanityCheckerModel.getInputSchema().toOpVectorMetadata(features.name)
+val columnsWithMean = summary.featuresStatistics.mean.tail.zip(columnInfo)
+
+val droppedNames = summary.dropped.toSet
+val columnsDroppedInfo = columnInfo.filter(c => droppedNames.contains(c.makeColName()))
+
+```
 ## Transformers
 
 Once you have specified how the raw features are extracted, you can also specify how you would like them to be transformed via Transformers.
