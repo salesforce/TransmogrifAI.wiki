@@ -1,13 +1,13 @@
 Here we describe a very simple TransmogrifAI workflow for predicting survivors in the often-cited Titanic dataset. The code for building and applying the Titanic model can be found here: [Titanic Code](https://github.com/salesforce/TransmogrifAI/blob/master/helloworld/src/main/scala/com/salesforce/hw/OpTitanicSimple.scala), and the data can be found here: [Titanic Data](https://github.com/salesforce/op/blob/master/helloworld/src/main/resources/TitanicDataset/TitanicPassengersTrainData.csv).
 
-Let's break down what's happening. You can run this code as follows:
+You can run this code as follows:
 ```
 cd helloworld
 ./gradlew -q sparkSubmit -Dmain=com.salesforce.hw.OpTitanicSimple -Dargs="\
 `pwd`/src/main/resources/TitanicDataset/TitanicPassengersTrainData.csv"
 ```
 
-The code starts off by describing the schema of the data via a case class:
+Let's break down what's happening. The code starts off by describing the schema of the data via a case class:
 
 ```scala
 // Passenger data schema
