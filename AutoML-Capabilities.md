@@ -3,7 +3,7 @@
 
 This is the Stage that automates the feature engineering step in the machine learning pipeline.
 
-TransmogrifAI [vectorizers](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/stages/impl/feature/Transmogrifier.scala) (shortcut ```.transmogrify()```) take in a sequence of features, automatically apply default transformations to them based on feature types (e.g. imputation, null value tracking, one hot encoding, tokenization, split Emails and pivot out the top K domains) and combine them into a single vector.  
+TransmogrifAI [tranmogrifier](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/stages/impl/feature/Transmogrifier.scala) (shortcut ```.transmogrify()```) take in a sequence of features, automatically apply default transformations to them based on feature types (e.g. imputation, null value tracking, one hot encoding, tokenization, split Emails and pivot out the top K domains) and combine them into a single vector.  
 
 ```scala
 val features = Seq(email, phone, age, subject, zipcode).transmogrify()
