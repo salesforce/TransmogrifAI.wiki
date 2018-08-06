@@ -31,7 +31,7 @@ The SanityChecker can be instantiated as follows:
 // Add sanity checker estimator
 val checkedFeatures = new SanityChecker().setRemoveBadFeatures(true).setInput(label, features).getOutput()
 ```
-For advanced users, check out how to [customize default parameters] (Developer-Guide#sanitychecker) and peek into the SanityChecker metadata using model insights.
+For advanced users, check out how to [customize default parameters](Developer-Guide#sanitychecker) and peek into the SanityChecker metadata using model insights.
 
 ## RawFeatureFilter
 
