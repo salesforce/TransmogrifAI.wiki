@@ -111,7 +111,7 @@ Stages are the actually manipulations performed on Features. Notice that some of
 
 ML algorithms, such as Logistic Regression, are examples of Estimators that when fitted to data produce a fitted Transformer (or Model -  which is just a Transformer that was produced by an Estimator). All Estimators and Transformers are used to produce new Features which can then be manipulated in turn by any Estimator or Transformer that accepts that Feature type as an input.
 
-### SanityChecker 
+#### SanityChecker 
 
 You can override defaults in the sanity checker params like so:
 ```scala
