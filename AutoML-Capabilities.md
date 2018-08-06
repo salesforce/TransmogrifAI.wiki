@@ -12,6 +12,10 @@ val features = Seq(email, phone, age, subject, zipcode).transmogrify()
 
 If you want to do the feature engineering at a single feature level, you can do so in combination with automatic type specific transformations. Each feature type has an associated ```.vectorize(....)``` method that will transform the feature into a feature vector given some input parameters. Each ```.vectorize(....)``` method behaves differently according to the type of feature being transformed. 
 
+```scala
+val emailFeature = email.vectorize()
+val features = Seq(emailFeature, phone, age, subject, zipcode).transmogrify()
+```
 
 In addition, automatic feature engineering can be discarded altogether in favor of manual feature engineering and manual vector combination using the VectorsCombiner Transformer (short-hand ```.combine()```) if the user desires to have complete control over feature engineering.
 
