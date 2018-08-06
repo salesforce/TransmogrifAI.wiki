@@ -5,6 +5,7 @@
   * [Feature Creation](Developer-Guide#feature-creation)
   * [FeatureBuilders](Developer-Guide#featurebuilders)
 * [Stages](Developer-Guide#stages)
+  *[SanityChecker](Developer-Guide#SanityChecker)
 * [Transformers](Developer-Guide#transformers)
   * [OP transformers](Developer-Guide#op-transformers)
   * [Writing your own transformer](Developer-Guide#writing-your-own-transformer)
