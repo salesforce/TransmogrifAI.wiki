@@ -17,7 +17,7 @@ val emailFeature = email.vectorize()
 val features = Seq(emailFeature, phone, age, subject, zipcode).transmogrify()
 ```
 
-In addition, automatic feature engineering can be discarded altogether in favor of manual feature engineering and manual vector combination using the VectorsCombiner Transformer (short-hand ```.combine()```) if the user desires to have complete control over feature engineering.
+For advanced users, you can also completely [skip automatic feature engineering](Developer-Guide#skip-transmogrification).
 
 ## SanityChecker
 
