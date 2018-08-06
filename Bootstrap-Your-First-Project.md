@@ -1,10 +1,6 @@
 We provide a convenient way to bootstrap you first project with TransmogrifAI using the OP CLI.
 As an illustration, let's generate a binary classification model with the Titanic passenger data.
 
-### Prerequisites
-* Install Java 1.8
-* Get Spark 2.2.x: [Download](https://spark.apache.org/downloads.html), unzip it and then set an environment variable: `export SPARK_HOME=<SPARK_FOLDER>`
-
 ### Quick Start
 Clone the TransmogrifAI repo:
 ```bash
