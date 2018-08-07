@@ -50,4 +50,4 @@ val (pred, raw, prob) = BinaryClassificationModelSelector().setInput(label, feat
 
 The ModelSelector is an Estimator that uses data to find the best model. BinaryClassificationModelSelector is for  binary classification tasks, multi classification tasks can be done using MultiClassificationModelSelector. Best Regression model are done through RegressionModelSelector. Currently the possible classification models that can be applied in the selector are` LogisticRegression`, `DecisionTrees`, `RandomForest` and `NaiveBayes`. The possible regression models are ` LinearRegression`, `DecisionTrees`, `RandomForest` and `GBTrees`. The best model is selected via a CrossValidation or TrainingSplit, by picking the best SparkML model and wraping it. It is also possible to perform hyperparameter tuning for each model through a grid search.
 
-For advanced users, check out how to set CrossValidation parameters, balance datasets, customize hyperparameter-tuning [here](Developer-Guide#modelselector).
+For advanced users, check out how to set CrossValidation parameters, balance datasets and customize hyperparameter-tuning [here](Developer-Guide#modelselector).
