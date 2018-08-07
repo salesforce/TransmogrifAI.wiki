@@ -83,6 +83,12 @@ The FeatureType hierarchy of TransmogrifAI is shown below:
 
 Automatic feature engineering can be discarded altogether in favor of manual feature engineering and manual vector combination using the VectorsCombiner Transformer (short-hand ```.combine()```) if the user desires to have complete control over feature engineering.
 
+```scala
+val normedAge = age.fillMissingWithMean().zNormalize()
+val ageGroup = age.map[PickList](_.value.map(v => if (v > 18) "adult" else "child").toPickList).pivot() 
+val combinedFeature = Seq(normedAge, ageGroup).combine()
+```
+
 ### Feature Creation
 
 Each Feature is created either using a FeatureBuilder (which is a special type of OpStage that takes in the type of the raw data and produces a single feature) or by manipulating other Features (by applying Stages) in order to make new Features. The full history of all stages used to make a feature are contained within the Feature values. In essence, Features contain the typed data transformation plan for the workflow the user creates. 
