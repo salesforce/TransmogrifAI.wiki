@@ -1,10 +1,10 @@
 ## Table Of Contents
 * [Features](Developer-Guide#features)
   * [Type Hierarchy and Automatic Feature Engineering](Developer-Guide#type-hierarchy-and-automatic-feature-engineering)
-    * [Skip Transmogrification](Developer-Guide#skip-transmogrification)
   * [Feature Creation](Developer-Guide#feature-creation)
   * [FeatureBuilders](Developer-Guide#featurebuilders)
 * [Stages](Developer-Guide#stages)
+  * [Transmogrification](Developer-Guide#transmogrification)
   * [SanityChecker](Developer-Guide#sanitychecker)
   * [RawFeatureFilter](Developer-Guide#rawfeaturefilter)
   * [Model Selector](Developer-Guide#modelselector)
@@ -80,15 +80,6 @@ The FeatureType associated with each  Feature (`Feature[O <: FeatureType]`) must
 The FeatureType hierarchy of TransmogrifAI is shown below:
 ![OP Type hierarchy](https://github.com/salesforce/TransmogrifAI/raw/master/resources/OP-Type-Hierarchy.png)
 
-#### Skip Transmogrification
-
-Automatic feature engineering can be discarded altogether in favor of manual feature engineering and manual vector combination using the VectorsCombiner Transformer (short-hand ```.combine()```) if the user desires to have complete control over feature engineering.
-
-```scala
-val normedAge = age.fillMissingWithMean().zNormalize()
-val ageGroup = age.map[PickList](_.value.map(v => if (v > 18) "adult" else "child").toPickList).pivot() 
-val combinedFeature = Seq(normedAge, ageGroup).combine()
-```
 
 ### Feature Creation
 
@@ -119,6 +110,16 @@ Both the aggregation function (`.aggregate(_ + _)`) and the aggregation time win
 Stages are the actually manipulations performed on Features. Notice that some of the manipulations are defined via Estimators and some via Transformers. An Estimator defines an algorithm that can be applied to one or more Features to produce a Transformer. The key difference between the two types of Stages is that Estimators can access all the information in the column or columns pointed to by the input Features. Transformers, on the other hand, simply act as transformations applied to the Feature value of a single row of the input data. The `NormalizeEstimator`, for instance, computes the mean and standard deviation of the input Feature (e.g. age) in order to produce a Transformer. Estimators are converted to Transformers when a Workflow is fitted.
 
 ML algorithms, such as Logistic Regression, are examples of Estimators that when fitted to data produce a fitted Transformer (or Model -  which is just a Transformer that was produced by an Estimator). All Estimators and Transformers are used to produce new Features which can then be manipulated in turn by any Estimator or Transformer that accepts that Feature type as an input.
+
+#### Transmogrification
+
+Automatic feature engineering can be customized completely by manual feature engineering and manual vector combination using the VectorsCombiner Transformer (short-hand ```.combine()```) if the user desires to have complete control over feature engineering.
+
+```scala
+val normedAge = age.fillMissingWithMean().zNormalize()
+val ageGroup = age.map[PickList](_.value.map(v => if (v > 18) "adult" else "child").toPickList).pivot() 
+val combinedFeature = Seq(normedAge, ageGroup).combine()
+```
 
 #### SanityChecker 
 
