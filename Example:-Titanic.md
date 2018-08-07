@@ -37,7 +37,7 @@ val conf = new SparkConf().setAppName("TitanicPrediction")
 implicit val spark = SparkSession.builder.config(conf).getOrCreate()
 ```
 
-We then define the set of raw features that we would like to extract from the data. The raw features are defined using [FeatureBuilders](Developer-Guide#featurebuilders), and are strongly typed. TransmogrifAI supports the following basic feature types: Text, Numeric, Vector, List , Set, Map. In addition it supports many specific feature types which extend these base types: Email extends Text, Integral, Real and Binary extend Numeric, Currency and Percentage extend Real. For a complete view of the types supported see the [Type Hierarchy and Automatic Feature Engineering](Using-OP#type-hierarchy-and-automatic-feature-engineering) section in the Documentation.
+We then define the set of raw features that we would like to extract from the data. The raw features are defined using [FeatureBuilders](Developer-Guide#featurebuilders), and are strongly typed. TransmogrifAI supports the following basic feature types: Text, Numeric, Vector, List , Set, Map. In addition it supports many specific feature types which extend these base types: Email extends Text, Integral, Real and Binary extend Numeric, Currency and Percentage extend Real. For a complete view of the types supported see the [Type Hierarchy and Automatic Feature Engineering](Developer-Guide#type-hierarchy-and-automatic-feature-engineering) section in the Documentation.
 
 Basic FeatureBuilders will be created for you if you use the OP CLI to bootstrap your project as described [here](Bootstrap-Your-First-Project). However, it is often useful to edit this code to customize feature generation and take full advantage of the Feature types available (selecting the appropriate type will improve automatic feature engineering steps). 
 
@@ -73,7 +73,7 @@ val cabin = FeatureBuilder.PickList[Passenger].extract(_.cabin.map(_.toString).t
 val embarked = FeatureBuilder.PickList[Passenger].extract(_.embarked.map(_.toString).toPickList).asPredictor
 ```
 
-Now that the raw features have been defined, we go ahead and define how we would like to manipulate them via Stages ([Transformers](Developer-Guide#transformers) and [Estimators](Using-OP#estimators)). An TransmogrifAI Stage takes one or more Features, and returns a new Feature. TransmogrifAI provides numerous handy short cuts for specifying common feature manipulations. For basic arithmetic operations, you can just use "+", "-", "*" and "/". In addition, shortcuts like "normalize", "pivot" and "map" are also available.
+Now that the raw features have been defined, we go ahead and define how we would like to manipulate them via Stages ([Transformers](Developer-Guide#transformers) and [Estimators](Developer-Guide#estimators)). An TransmogrifAI Stage takes one or more Features, and returns a new Feature. TransmogrifAI provides numerous handy short cuts for specifying common feature manipulations. For basic arithmetic operations, you can just use "+", "-", "*" and "/". In addition, shortcuts like "normalize", "pivot" and "map" are also available.
 
 ```scala
 val familySize = sibSp + parCh + 1
