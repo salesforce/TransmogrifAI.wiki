@@ -9,7 +9,6 @@
 * Alternative Ways of Running
   * [Running from spark-shell](Running-Optimus-Prime-from-spark-shell)
   * [Optional: Bootstrap Your First Project](Bootstrap-Your-First-Project)
-* [Motivation](Motivation)
 * [Overview and Abstractions](Overview-and-Abstractions)
 * [Contributing](Contributing)
 * [AutoML Capabilities](AutoML-Capabilities)
