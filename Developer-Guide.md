@@ -6,6 +6,7 @@
   * [FeatureBuilders](Developer-Guide#featurebuilders)
 * [Stages](Developer-Guide#stages)
   * [SanityChecker](Developer-Guide#sanitychecker)
+  * [Model Selector](Developer-Guide#modelselector)
 * [Transformers](Developer-Guide#transformers)
   * [OP transformers](Developer-Guide#op-transformers)
   * [Writing your own transformer](Developer-Guide#writing-your-own-transformer)
@@ -177,6 +178,43 @@ val droppedNames = summary.dropped.toSet
 val columnsDroppedInfo = columnInfo.filter(c => droppedNames.contains(c.makeColName()))
 
 ```
+#### ModelSelector
+
+It is possible to set CrossValidation parameters such as the number of folds  or the evaluation metric (`AUROC` or `AUPR`) :
+
+```scala
+val modelSelector = BinaryClassificationModelSelector
+ .withCrossValidation(numFolds = 10, validationMetric = Evaluators.BinaryClassification.auROC)
+ .setModelsToTry(LogisticRegression, RandomForest)
+ .setInput(survived, passengerFeatures)
+```
+
+Before evaluating each model,  it is possible for the BinaryClassificationModelSelector to balance the dataset by oversampling the minority class and undersampling the majority class. The user can decide on the balancing by for instance setting the targeted  proportion for the minority class the balanced dataset : 
+
+```scala
+val modelSelector = BinaryClassificationModelSelector
+ .withCrossValidation(Option(DataBalancer(sampleFraction = 0.2)), numFolds = 10, validationMetric = Evaluators.BinaryClassification.auROC)
+ .setModelsToTry(LogisticRegression, RandomForest)
+ .setInput(survived, passengerFeatures)
+```
+
+Finally, each potential model can have its hyper-parameters tuned for the model selection. In case of setting multiple values for the same parameter,  ModelSelector will add a grid that will be used during Cross Validation via grid search: 
+
+```scala
+modelSelector.setLogisticRegressionRegParam(0.1)
+             .setLogisticRegressionMaxIter(10, 100)
+             .setRandomForestMaxDepth(2, 5, 10)
+             .setRandomForestNumTrees(10)
+```
+
+
+The return type of the BinaryClassificationModelSelector (and MultiClassificationModelSelector) is a triplet of numeric, vector, and vector features representing the prediction, raw prediction and normalized raw prediction (or probability) columns outputted by the model selector once it is fit and applied to raw data.
+
+```scala
+val (pred, rawPred, prob): (Feature[RealNN], Feature[OpVector], Feature[OpVector]) =
+    modelSelector.getOutput()
+```
+
 ## Transformers
 
 Once you have specified how the raw features are extracted, you can also specify how you would like them to be transformed via Transformers.
