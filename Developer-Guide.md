@@ -6,7 +6,7 @@
   * [FeatureBuilders](Developer-Guide#featurebuilders)
 * [Stages](Developer-Guide#stages)
   * [SanityChecker](Developer-Guide#sanitychecker)
-  * [RawFeatureFilter] (Developer-Guide#rawfeaturefilter)
+  * [RawFeatureFilter](Developer-Guide#rawfeaturefilter)
   * [Model Selector](Developer-Guide#modelselector)
 * [Transformers](Developer-Guide#transformers)
   * [OP transformers](Developer-Guide#op-transformers)
