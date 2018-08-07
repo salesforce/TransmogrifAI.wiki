@@ -17,7 +17,7 @@
 * [Contributing](Contributing)
 * [FAQ](FAQ)
 * [Talks](Talks)
-* [Complete Developer Guide](Developer-Guide)
+* [Developer Guide](Developer-Guide)
   * [Features](Developer-Guide#features)
     * [Type Hierarchy and Automatic Feature Engineering](Developer-Guide#type-hierarchy-and-automatic-feature-engineering)
     * [Feature Creation](Developer-Guide#feature-creation)
