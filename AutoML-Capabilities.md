@@ -17,7 +17,7 @@ val emailFeature = email.vectorize()
 val features = Seq(emailFeature, phone, age, subject, zipcode).transmogrify()
 ```
 
-For advanced users, you can also completely [skip automatic feature engineering](Developer-Guide#skip-transmogrification).
+For advanced users, you can also completely [customize automatic feature engineering](Developer-Guide#customize-transmogrification).
 
 ## SanityChecker
 
