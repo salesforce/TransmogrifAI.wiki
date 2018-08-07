@@ -39,46 +39,15 @@ One of the fundamental assumptions of machine learning is that the data you are 
 
 ## ModelSelectors
 
+This is the Stage that automates the model selection step in the machine learning pipeline.
+
+TransmogrifAI will select the best model and hyper-parameters for you based on the class of modeling you are doing (eg. Classification, Regression etc.).
+Smart model selection and comparison gives the next layer of improvements over traditional ML workflows.
+
+```scala
+val (pred, raw, prob) = BinaryClassificationModelSelector().setInput(label, features).getOutput()
+```
+
 The ModelSelector is an Estimator that uses data to find the best model. BinaryClassificationModelSelector is for  binary classification tasks, multi classification tasks can be done using MultiClassificationModelSelector. Best Regression model are done through RegressionModelSelector. Currently the possible classification models that can be applied in the selector are` LogisticRegression`, `DecisionTrees`, `RandomForest` and `NaiveBayes`. The possible regression models are ` LinearRegression`, `DecisionTrees`, `RandomForest` and `GBTrees`. The best model is selected via a CrossValidation or TrainingSplit, by picking the best SparkML model and wraping it. It is also possible to perform hyperparameter tuning for each model through a grid search.
-An example is binary classification model selection between `LogisticRegression` and `RandomForest`  : 
 
-```scala
-val modelSelector = BinaryClassificationModelSelector()
-    .setInput(survived, passengerFeatures)
-    .setModelsToTry(LogisticRegression, RandomForest)
-```
-
-It is possible to set CrossValidation parameters such as the number of folds  or the evaluation metric (`AUROC` or `AUPR`) :
-
-```scala
-val modelSelector = BinaryClassificationModelSelector
- .withCrossValidation(numFolds = 10, validationMetric = Evaluators.BinaryClassification.auROC)
- .setModelsToTry(LogisticRegression, RandomForest)
- .setInput(survived, passengerFeatures)
-```
-
-Before evaluating each model,  it is possible for the BinaryClassificationModelSelector to balance the dataset by oversampling the minority class and undersampling the majority class. The user can decide on the balancing by for instance setting the targeted  proportion for the minority class the balanced dataset : 
-
-```scala
-val modelSelector = BinaryClassificationModelSelector
- .withCrossValidation(Option(DataBalancer(sampleFraction = 0.2)), numFolds = 10, validationMetric = Evaluators.BinaryClassification.auROC)
- .setModelsToTry(LogisticRegression, RandomForest)
- .setInput(survived, passengerFeatures)
-```
-
-Finally, each potential model can have its hyper-parameters tuned for the model selection. In case of setting multiple values for the same parameter,  ModelSelector will add a grid that will be used during Cross Validation via grid search: 
-
-```scala
-modelSelector.setLogisticRegressionRegParam(0.1)
-             .setLogisticRegressionMaxIter(10, 100)
-             .setRandomForestMaxDepth(2, 5, 10)
-             .setRandomForestNumTrees(10)
-```
-
-
-The return type of the BinaryClassificationModelSelector (and MultiClassificationModelSelector) is a triplet of numeric, vector, and vector features representing the prediction, raw prediction and normalized raw prediction (or probability) columns outputted by the model selector once it is fit and applied to raw data.
-
-```scala
-val (pred, rawPred, prob): (Feature[RealNN], Feature[OpVector], Feature[OpVector]) =
-    modelSelector.getOutput()
-```
+For advanced users, check out how to set CrossValidation parameters, balance datasets, customize hyperparameter-tuning [here](Developer-Guide#modelselector).
