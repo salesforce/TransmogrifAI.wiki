@@ -19,7 +19,9 @@ val features = Seq(emailFeature, phone, age, subject, zipcode).transmogrify()
 
 For advanced users, you can also completely [customize automatic feature engineering](Developer-Guide#transmogrification).
 
-## SanityChecker
+## Feature Validation
+
+#### SanityChecker
 
 This is the Stage that automates the feature selection step in the machine learning pipeline.
 
