@@ -12,7 +12,7 @@
 * [Overview and Abstractions](Overview-and-Abstractions)
 * [AutoML Capabilities](AutoML-Capabilities)
   * [Transmogrifier](AutoML-Capabilities#vectorizers-and-transmogrification)
-  * [SanityChecker](AutoML-Capabilities#sanitychecker)
+  * [Feature Validation](AutoML-Capabilities#feature-validation)
   * [ModelSelectors](AutoML-Capabilities#modelselectors)
 * [FAQ](FAQ)
 * [Talks](Talks)
