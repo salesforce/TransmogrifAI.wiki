@@ -37,7 +37,7 @@ For advanced users, check out how to [customize default parameters](Developer-Gu
 
 #### RawFeatureFilter
 
-One of the fundamental assumptions of machine learning is that the data you are using to train your model reflects the data that you wish to score. In real world, this assumption is often not true. TransmogrifAI has an optional stage after data reading that allows to to check that your features do not violate this assumption and remove any features that do. This stage is called the [RawFeatureFilter](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/filters/RawFeatureFilter.scala), and to use it you call the method `withRawFeatureFilter(Option(trainReader), Option(scoreReader),...)` on your [Workflow](https://github.com/salesforce/op/blob/master/core/src/main/scala/com/salesforce/op/OpWorkflow.scala#L360). This method takes the training and scoring data readers as inputs.
+One of the fundamental assumptions of machine learning is that the data you are using to train your model reflects the data that you wish to score. In real world, this assumption is often not true. TransmogrifAI has an optional stage after data reading that allows to to check that your features do not violate this assumption and remove any features that do. This stage is called the [RawFeatureFilter](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/filters/RawFeatureFilter.scala), and to use it you call the method `withRawFeatureFilter(Option(trainReader), Option(scoreReader),...)` on your [Workflows](Developer-Guide#workflows). This method takes the training and scoring data readers as inputs.
 
 ```scala
 // Add raw feature filter estimator
