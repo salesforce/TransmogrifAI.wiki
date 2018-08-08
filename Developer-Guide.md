@@ -188,7 +188,7 @@ val columnsDroppedInfo = columnInfo.filter(c => droppedNames.contains(c.makeColN
 ```
 #### RawFeatureFilter
 
-[RawFeatureFilter](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/filters/RawFeatureFilter.scala) is an optional stage that would ensure that the data distribution between the training and scoring set is similar. [Workflow](https://github.com/salesforce/op/blob/master/core/src/main/scala/com/salesforce/op/OpWorkflow.scala#L360) has `withRawFeatureFilter(Option(trainReader), Option(scoreReader),...)` method which enables this.
+[RawFeatureFilter](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/filters/RawFeatureFilter.scala) is an optional stage that would ensure that the data distribution between the training and scoring set is similar. [Workflows](Developer-Guide#workflows) has `withRawFeatureFilter(Option(trainReader), Option(scoreReader),...)` method which enables this.
 
 Apart from the training and scoring readers, you can set optional parameters for when to exclude features.
 This can be achieved by specifying the data path in the [OpParams](https://github.com/salesforce/op/blob/master/features/src/main/scala/com/salesforce/op/OpParams.scala) passed into the Workflow. You will need to set the score data path in the `alternateReaderParams`.  
