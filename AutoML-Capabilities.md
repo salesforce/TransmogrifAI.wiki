@@ -49,6 +49,7 @@ val workflow =
 
 It will load the training and scoring data and exclude individual features based on fill rate, retaliative fill rate between training ans scoring, or differences in the distribution of data between training and scoring. This stage can eliminate many issues, such as leakage of information that is only filled out after the label and changes in data collection practices, before they effect your model.
 
+For advanced users, check out how to set [optional parameters](Developer-Guide#rawfeaturefilter) for when to exclude features.
 
 
 ## ModelSelectors
