@@ -9,7 +9,7 @@ val age: Feature[RealNN] = FeatureBuilder.RealNN[Passenger].extract(_.age.toReal
 
 The above lines of code define two ```Features``` of type ```Text``` and ```RealNN``` called ```name``` and ```age``` that are extracted from data of type ```Passenger``` by applying the stated extract methods. 
 
-One can also define Features that are the result complex time-series aggregates. Take a look at this [example](https://github.com/salesforce/TransmogrifAI/wiki/Example%3A-Time-Series-Aggregates-and-Joins) and this [page](https://github.com/salesforce/TransmogrifAI/wiki/Developer-Guide#aggregate-data-readers) for more advanced reading on FeatureBuilders.
+One can also define Features that are the result of complex time-series aggregates. Take a look at this [example](https://github.com/salesforce/TransmogrifAI/wiki/Example%3A-Time-Series-Aggregates-and-Joins) and this [page](https://github.com/salesforce/TransmogrifAI/wiki/Developer-Guide#aggregate-data-readers) for more advanced reading on FeatureBuilders.
 
 Features can then be manipulated using Transformers and Estimators to produce new Features. 
 
