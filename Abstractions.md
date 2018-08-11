@@ -55,7 +55,7 @@ In the example below, we would like to materialize ```bucketizedAge``` and ```na
 val workflow = new OPWorkflow().setResultFeatures(bucketizedAge, nameTokens).setReader(PassengerReader)
 ```
 
-The PassengerReader is a DataReader that essentially specifies a ```read``` method that can be used for loading the Passenger data. When we train this workflow, it reads the Passenger data and determines the optimal buckets for bucketizing ```age```:
+The PassengerReader is a DataReader that essentially specifies a ```read``` method that can be used for loading the Passenger data. When we train this workflow, it reads the Passenger data and fits the bucketization estimator by determining the optimal buckets for ```age```:
 
 ```
 val workflowModel = workflow.train()
