@@ -40,7 +40,7 @@
   * [Single Evaluation](Developer-Guide#single-evaluation)
   * [Multiple Evaluation](Developer-Guide#multiple-evaluation)
   * [Creating a custom evaluator](Developer-Guide#creating-a-custom-evaluator)
-* [TransmogrifAI App and TransmogrifAI Runner](Developer-Guide#transmogrifai-app-and-op-runner)
+* [TransmogrifAI App and Runner](Developer-Guide#transmogrifai-app-and-runner)
 * [Parameter Injection Into Workflows and Workflow Runners](Developer-Guide#parameter-injection-into-workflows-and-workflow-runners)
 
 
@@ -1022,7 +1022,7 @@ The method `evaluateFn`  takes a Dataset with columns `(label, rawPrediction, pr
 Base classes `OpEvaluatorBase`, `OpBinaryClassificationEvaluatorBase`,
  `OpMultiClassificationEvaluatorBase` and `OpRegressionEvaluatorBase`  are also available to define custom evaluators.
 
-## TransmogrifAI App and TransmogrifAI Runner
+## TransmogrifAI App and Runner
 
 Workflows can be run as spark applications using the `OpAppWithRunner` (or `OpApp`). Extend the `OpAppWithRunner` base class and define your workflow object and the training and testing data readers and then your workflow can be run as a spark app. Command line arguments are then used to specify the type of run you wish to do on the workflow (train, score, generate features, or evaluate).
 
