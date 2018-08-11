@@ -112,132 +112,6 @@ Stages are the actually manipulations performed on Features. Notice that some of
 
 ML algorithms, such as Logistic Regression, are examples of Estimators that when fitted to data produce a fitted Transformer (or Model -  which is just a Transformer that was produced by an Estimator). All Estimators and Transformers are used to produce new Features which can then be manipulated in turn by any Estimator or Transformer that accepts that Feature type as an input.
 
-#### Transmogrification
-
-Automatic feature engineering can be customized completely by manual feature engineering and manual vector combination using the VectorsCombiner Transformer (short-hand ```.combine()```) if the user desires to have complete control over feature engineering.
-
-```scala
-val normedAge = age.fillMissingWithMean().zNormalize()
-val ageGroup = age.map[PickList](_.value.map(v => if (v > 18) "adult" else "child").toPickList).pivot() 
-val combinedFeature = Seq(normedAge, ageGroup).combine()
-```
-
-#### SanityChecker 
-
-You can override defaults in the sanity checker params like so:
-```scala
-// Add sanity checker estimator
-
-val checkedFeatures = new SanityChecker()
-      .setMaxCorrelation(.99)
-      .setMinVariance(0.00001)
-      .setCheckSample(1.0)
-      .setRemoveBadFeatures(true)
-      .setInput(label, features) // survived: response, passengerFeatures: transformed predictor features 
-      .getOutput()
-```
-After the Sanity Checker has been fitted, one can access the metadata 
-
-```scala
-val metadata = fittedWorkflow.getOriginStageOf(checkedFeatures).getMetadata()
-
-```
-
-The metadata contains a summary of the sanity checker and can be cast into a [case class](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/stages/impl/preparators/SanityCheckerMetadata.scala#L74) containing this info for easy use:
-
-```scala
-val summaryData = SanityCheckerSummary.fromMetadata(metadata.getSummaryMetadata())
-```
-
-The summary is composed as follows : 
-
-
-* “featureStatistics” (SummaryStatistics) : Descriptive statistics of the inputs (label and features) :
-    - “sampleFraction” (Double) : corresponds to the parameter `checkSample` of the sanity checker. It is the downsample fraction of the data.
-    - “count” (Double) : size of the dataset
-    - “variance” (Array[Double]) : variance of columns
-    - “mean” (Array[Double]) : mean of each column
-    - “min” (Array[Double]) : minimum of each column
-    - “max” (Array[Double]) : maximum of each column
-    - “numNull” (Array[Double]) : number of former missing elements for each column
-* “names” (Array[String]) : names of label and features columns
-* "dropped" (Array[String]) : names of the feature columns dropped
-* "correlationsWLabel" (Correlations) : info about valid correlation (i.e. non Nan) of features with the labels column :
-    - “values” (Array[Double]) : value of valid correlations features/label
-    - “featuresIn” (Array[String]) : name of feature columns with non Nan correlations
-* "correlationsWLabelIsNaN" (Array[String]) : names of the features that have a correlation of Nan with label column
-
-Here is an example how some of that information can be surfaced.
-```scala
-// Print all the features dropped by the sanity checker
-println(summaryData.dropped.toString())
-
-// Print all the features and their correlations with the label
-val Correlations(featuresIn, values) = summaryData.correlationsWLabel
-featuresIn.zip(values).foreach{case (name, value) => println(s"Feature: $name && Correlation: $value")}
-```
-
-In order to relate the statistics summary to the original parent features simply drop the first element of the stat (which corresponds to the label info) and zip it with the input column metadata. Similarly the input feature information can be used to get the history of dropped features using a filter on names:
-
-```scala
-val columnInfo = sanityCheckerModel.getInputSchema().toOpVectorMetadata(features.name)
-val columnsWithMean = summary.featuresStatistics.mean.tail.zip(columnInfo)
-
-val droppedNames = summary.dropped.toSet
-val columnsDroppedInfo = columnInfo.filter(c => droppedNames.contains(c.makeColName()))
-
-```
-#### RawFeatureFilter
-
-[RawFeatureFilter](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/filters/RawFeatureFilter.scala) is an optional stage that would ensure that the data distribution between the training and scoring set is similar. [Workflows](Developer-Guide#workflows) has `withRawFeatureFilter(Option(trainReader), Option(scoreReader),...)` method which enables this.
-
-Apart from the training and scoring readers, you can set optional parameters for when to exclude features.
-This can be achieved by specifying the data path in the [OpParams](https://github.com/salesforce/op/blob/master/features/src/main/scala/com/salesforce/op/OpParams.scala) passed into the Workflow. You will need to set the score data path in the `alternateReaderParams`.  
-
-```scala
-// Add raw feature filter estimator
-val workflow =
-   new OpWorkflow()
-      .setResultFeatures(survived, rawPrediction, prob, prediction)
-      .withRawFeatureFilter(Option(trainReader), Option(scoreReader), None)
-```
-#### ModelSelector
-
-It is possible to set CrossValidation parameters such as the number of folds  or the evaluation metric (`AUROC` or `AUPR`) :
-
-```scala
-val modelSelector = BinaryClassificationModelSelector
- .withCrossValidation(numFolds = 10, validationMetric = Evaluators.BinaryClassification.auROC)
- .setModelsToTry(LogisticRegression, RandomForest)
- .setInput(survived, passengerFeatures)
-```
-
-Before evaluating each model,  it is possible for the BinaryClassificationModelSelector to balance the dataset by oversampling the minority class and undersampling the majority class. The user can decide on the balancing by for instance setting the targeted  proportion for the minority class the balanced dataset : 
-
-```scala
-val modelSelector = BinaryClassificationModelSelector
- .withCrossValidation(Option(DataBalancer(sampleFraction = 0.2)), numFolds = 10, validationMetric = Evaluators.BinaryClassification.auROC)
- .setModelsToTry(LogisticRegression, RandomForest)
- .setInput(survived, passengerFeatures)
-```
-
-Finally, each potential model can have its hyper-parameters tuned for the model selection. In case of setting multiple values for the same parameter,  ModelSelector will add a grid that will be used during Cross Validation via grid search: 
-
-```scala
-modelSelector.setLogisticRegressionRegParam(0.1)
-             .setLogisticRegressionMaxIter(10, 100)
-             .setRandomForestMaxDepth(2, 5, 10)
-             .setRandomForestNumTrees(10)
-```
-
-
-The return type of the BinaryClassificationModelSelector (and MultiClassificationModelSelector) is a triplet of numeric, vector, and vector features representing the prediction, raw prediction and normalized raw prediction (or probability) columns outputted by the model selector once it is fit and applied to raw data.
-
-```scala
-val (pred, rawPred, prob): (Feature[RealNN], Feature[OpVector], Feature[OpVector]) =
-    modelSelector.getOutput()
-```
-
 ## Transformers
 
 Once you have specified how the raw features are extracted, you can also specify how you would like them to be transformed via Transformers.
@@ -621,6 +495,136 @@ When adding shortcuts one should follow the below conventions:
 3. For verbs shortcuts should be: `f.tokenize`, `f.pivot`, `f.normalize`, `f.calibrate`, etc.
 4. For nouns one should prepend “to”, i.e `f.toPercentiles` etc.
 5. For adjectives one should prepend “is”, i.e  `f.isValid`, `f.isDividable` etc.
+
+## Customizing AutoML Stages
+
+Each of the special [AutoML Estimators](AutoML-Stages)can be be customized. 
+
+#### Transmogrification
+
+Automatic feature engineering can be customized completely by manual feature engineering and manual vector combination using the VectorsCombiner Transformer (short-hand ```.combine()```) if the user desires to have complete control over feature engineering.
+
+```scala
+val normedAge = age.fillMissingWithMean().zNormalize()
+val ageGroup = age.map[PickList](_.value.map(v => if (v > 18) "adult" else "child").toPickList).pivot() 
+val combinedFeature = Seq(normedAge, ageGroup).combine()
+```
+
+#### SanityChecker 
+
+You can override defaults in the sanity checker params like so:
+```scala
+// Add sanity checker estimator
+
+val checkedFeatures = new SanityChecker()
+      .setMaxCorrelation(.99)
+      .setMinVariance(0.00001)
+      .setCheckSample(1.0)
+      .setRemoveBadFeatures(true)
+      .setInput(label, features) // survived: response, passengerFeatures: transformed predictor features 
+      .getOutput()
+```
+After the Sanity Checker has been fitted, one can access the metadata 
+
+```scala
+val metadata = fittedWorkflow.getOriginStageOf(checkedFeatures).getMetadata()
+
+```
+
+The metadata contains a summary of the sanity checker and can be cast into a [case class](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/stages/impl/preparators/SanityCheckerMetadata.scala#L74) containing this info for easy use:
+
+```scala
+val summaryData = SanityCheckerSummary.fromMetadata(metadata.getSummaryMetadata())
+```
+
+The summary is composed as follows : 
+
+
+* “featureStatistics” (SummaryStatistics) : Descriptive statistics of the inputs (label and features) :
+    - “sampleFraction” (Double) : corresponds to the parameter `checkSample` of the sanity checker. It is the downsample fraction of the data.
+    - “count” (Double) : size of the dataset
+    - “variance” (Array[Double]) : variance of columns
+    - “mean” (Array[Double]) : mean of each column
+    - “min” (Array[Double]) : minimum of each column
+    - “max” (Array[Double]) : maximum of each column
+    - “numNull” (Array[Double]) : number of former missing elements for each column
+* “names” (Array[String]) : names of label and features columns
+* "dropped" (Array[String]) : names of the feature columns dropped
+* "correlationsWLabel" (Correlations) : info about valid correlation (i.e. non Nan) of features with the labels column :
+    - “values” (Array[Double]) : value of valid correlations features/label
+    - “featuresIn” (Array[String]) : name of feature columns with non Nan correlations
+* "correlationsWLabelIsNaN" (Array[String]) : names of the features that have a correlation of Nan with label column
+
+Here is an example how some of that information can be surfaced.
+```scala
+// Print all the features dropped by the sanity checker
+println(summaryData.dropped.toString())
+
+// Print all the features and their correlations with the label
+val Correlations(featuresIn, values) = summaryData.correlationsWLabel
+featuresIn.zip(values).foreach{case (name, value) => println(s"Feature: $name && Correlation: $value")}
+```
+
+In order to relate the statistics summary to the original parent features simply drop the first element of the stat (which corresponds to the label info) and zip it with the input column metadata. Similarly the input feature information can be used to get the history of dropped features using a filter on names:
+
+```scala
+val columnInfo = sanityCheckerModel.getInputSchema().toOpVectorMetadata(features.name)
+val columnsWithMean = summary.featuresStatistics.mean.tail.zip(columnInfo)
+
+val droppedNames = summary.dropped.toSet
+val columnsDroppedInfo = columnInfo.filter(c => droppedNames.contains(c.makeColName()))
+
+```
+#### RawFeatureFilter
+
+[RawFeatureFilter](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/filters/RawFeatureFilter.scala) is an optional stage that would ensure that the data distribution between the training and scoring set is similar. [Workflows](Developer-Guide#workflows) has `withRawFeatureFilter(Option(trainReader), Option(scoreReader),...)` method which enables this.
+
+Apart from the training and scoring readers, you can set optional parameters for when to exclude features.
+This can be achieved by specifying the data path in the [OpParams](https://github.com/salesforce/op/blob/master/features/src/main/scala/com/salesforce/op/OpParams.scala) passed into the Workflow. You will need to set the score data path in the `alternateReaderParams`.  
+
+```scala
+// Add raw feature filter estimator
+val workflow =
+   new OpWorkflow()
+      .setResultFeatures(survived, rawPrediction, prob, prediction)
+      .withRawFeatureFilter(Option(trainReader), Option(scoreReader), None)
+```
+#### ModelSelector
+
+It is possible to set CrossValidation parameters such as the number of folds  or the evaluation metric (`AUROC` or `AUPR`) :
+
+```scala
+val modelSelector = BinaryClassificationModelSelector
+ .withCrossValidation(numFolds = 10, validationMetric = Evaluators.BinaryClassification.auROC)
+ .setModelsToTry(LogisticRegression, RandomForest)
+ .setInput(survived, passengerFeatures)
+```
+
+Before evaluating each model,  it is possible for the BinaryClassificationModelSelector to balance the dataset by oversampling the minority class and undersampling the majority class. The user can decide on the balancing by for instance setting the targeted  proportion for the minority class the balanced dataset : 
+
+```scala
+val modelSelector = BinaryClassificationModelSelector
+ .withCrossValidation(Option(DataBalancer(sampleFraction = 0.2)), numFolds = 10, validationMetric = Evaluators.BinaryClassification.auROC)
+ .setModelsToTry(LogisticRegression, RandomForest)
+ .setInput(survived, passengerFeatures)
+```
+
+Finally, each potential model can have its hyper-parameters tuned for the model selection. In case of setting multiple values for the same parameter,  ModelSelector will add a grid that will be used during Cross Validation via grid search: 
+
+```scala
+modelSelector.setLogisticRegressionRegParam(0.1)
+             .setLogisticRegressionMaxIter(10, 100)
+             .setRandomForestMaxDepth(2, 5, 10)
+             .setRandomForestNumTrees(10)
+```
+
+
+The return type of the BinaryClassificationModelSelector (and MultiClassificationModelSelector) is a triplet of numeric, vector, and vector features representing the prediction, raw prediction and normalized raw prediction (or probability) columns outputted by the model selector once it is fit and applied to raw data.
+
+```scala
+val (pred, rawPred, prob): (Feature[RealNN], Feature[OpVector], Feature[OpVector]) =
+    modelSelector.getOutput()
+```
 
 ## Interoperability with SparkML
 
