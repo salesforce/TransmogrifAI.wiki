@@ -1,4 +1,4 @@
-In this example, we will walk you through some of the powerful tools OP has for data preparation, in particular for time series aggregates and joins. The code for this example can be found [here](https://github.com/salesforce/TransmogrifAI/tree/master/helloworld/src/main/scala/com/salesforce/hw/dataprep/JoinsAndAggregates.scala), and the data over [here](https://github.com/salesforce/op/tree/master/helloworld/src/main/resources/EmailDataset). 
+In this example, we will walk you through some of the powerful tools TransmogrifAI has for data preparation, in particular for time series aggregates and joins. The code for this example can be found [here](https://github.com/salesforce/TransmogrifAI/tree/master/helloworld/src/main/scala/com/salesforce/hw/dataprep/JoinsAndAggregates.scala), and the data over [here](https://github.com/salesforce/op/tree/master/helloworld/src/main/resources/EmailDataset). 
 
 In this example, we would like to build a training data set from two different tables -- a table of Email Sends, and a table of Email Clicks. The following case classes describe the schemas of the two tables:
 
@@ -11,7 +11,7 @@ The goal is to build a model that will predict the number of times a user will c
 
 Unlike the previous examples, these tables represent events -- a single user may have been sent multiple emails, or clicked on multiple emails, and the events need to be aggregated in order to produce meaningful predictors and response variables for a training data set. 
 
-OP provides an easy way for us to define these aggregate features. Using a combination of FeatureBuilders and Aggregate Readers. Let's start with the readers. We define two readers for the two different tables as follows:
+TransmogrifAI provides an easy way for us to define these aggregate features. Using a combination of FeatureBuilders and Aggregate Readers. Let's start with the readers. We define two readers for the two different tables as follows:
 
 ```scala
 val clicksReader = DataReaders.Aggregate.csvCase[Click](
@@ -39,7 +39,7 @@ There are a few different parameters of interest in these readers:
 * And the third is a ```cutOffTime```, which is the reference time to be used.
 All predictors will be aggregated from records up until the ```cutOffTime```, and all response variables will be aggregated from records following the ```cutOffTime```.
 
-Now let's look at how the predictors and response variables are defined. In this example, we define two aggregate predictors using OP's FeatureBuilders:
+Now let's look at how the predictors and response variables are defined. In this example, we define two aggregate predictors using TransmogrifAI's FeatureBuilders:
 
 ```scala    
 val numClicksYday = FeatureBuilder.RealNN[Click]

@@ -1,4 +1,4 @@
-We provide a convenient way to bootstrap you first project with TransmogrifAI using the OP CLI.
+We provide a convenient way to bootstrap you first project with TransmogrifAI using the TransmogrifAI CLI.
 As an illustration, let's generate a binary classification model with the Titanic passenger data.
 
 ### Quick Start
@@ -7,7 +7,7 @@ Clone the TransmogrifAI repo:
 git clone https://github.com/salesforce/TransmogrifAI.git
 ```
 
-Build the OP CLI by running:
+Build the TransmogrifAI CLI by running:
 ```bash
 cd ./TransmogrifAI && ./gradlew cli:shadowJar
 alias op="java -cp `pwd`/cli/build/libs/\* com.salesforce.op.cli.CLI"
@@ -29,7 +29,7 @@ op gen --input `pwd`/test-data/PassengerDataAll.csv --id passengerId --response 
 ```
 will do the generation without asking you anything.
 
-Here we have specified the schema of the input data as an Avro schema. Avro is the schema format that the OP CLI understands. Note that when writing up your machine learning workflow by hand, you can always use case classes instead.  
+Here we have specified the schema of the input data as an Avro schema. Avro is the schema format that the TransmogrifAI CLI understands. Note that when writing up your machine learning workflow by hand, you can always use case classes instead.
 
 Your Titanic model project is ready to go. 
 

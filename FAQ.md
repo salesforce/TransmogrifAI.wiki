@@ -15,7 +15,7 @@ In addition type safety assures that you get fewer unexpected data issues in pro
 
 ## 3) What does automatic feature engineering based on types look like?
 
-In order to take advantage of automatic type based feature engineering in OP one simply defines the features that will be used in the model and relies on OP to do the feature engineering. The code for this would look like:
+In order to take advantage of automatic type based feature engineering in TransmogrifAI one simply defines the features that will be used in the model and relies on TransmogrifAI to do the feature engineering. The code for this would look like:
 
 ```scala
 val featureVector = Seq(email, name, description, salary, phone).transmogrify()
@@ -27,7 +27,7 @@ Of course if you want to manually perform these or other transformations you can
 
 ## 4) What other AutoML functionality does TransmogrifAI provide? 
 
-Look at the [AutoML Stages](AutoML-Stages) section for a complete list of the powerful AutoML estimators that OP provides. In a nutshell, they are Vectorizer for automatic feature engineering, SanityChecker for data cleaning and automatic feature selection, and ModelSelectors for different classes of problems for automatic model selection.
+Look at the [AutoML Stages](AutoML-Stages) section for a complete list of the powerful AutoML estimators that TransmogrifAI provides. In a nutshell, they are Vectorizer for automatic feature engineering, SanityChecker for data cleaning and automatic feature selection, and ModelSelectors for different classes of problems for automatic model selection.
 
 ## 5) What imports do I need for TransmogrifAI to work?
 

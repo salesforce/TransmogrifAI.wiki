@@ -39,7 +39,7 @@ implicit val spark = SparkSession.builder.config(conf).getOrCreate()
 
 We then define the set of raw features that we would like to extract from the data. The raw features are defined using [FeatureBuilders](Developer-Guide#featurebuilders), and are strongly typed. TransmogrifAI supports the following basic feature types: Text, Numeric, Vector, List , Set, Map. In addition it supports many specific feature types which extend these base types: Email extends Text; Integral, Real and Binary extend Numeric; Currency and Percentage extend Real. For a complete view of the types supported see the [Type Hierarchy and Automatic Feature Engineering](Developer-Guide#type-hierarchy-and-automatic-feature-engineering) section in the Documentation.
 
-Basic FeatureBuilders will be created for you if you use the OP CLI to bootstrap your project as described [here](Bootstrap-Your-First-Project). However, it is often useful to edit this code to customize feature generation and take full advantage of the Feature types available (selecting the appropriate type will improve automatic feature engineering steps). 
+Basic FeatureBuilders will be created for you if you use the TransmogrifAI CLI to bootstrap your project as described [here](Bootstrap-Your-First-Project). However, it is often useful to edit this code to customize feature generation and take full advantage of the Feature types available (selecting the appropriate type will improve automatic feature engineering steps).
 
 When defining raw features, specify the extract logic to be applied to the raw data, and  also  annotate the features as either predictor or response variables via the FeatureBuilders:
 ```scala
@@ -49,7 +49,7 @@ import com.salesforce.op.features.FeatureBuilder
 import com.salesforce.op.features.types._
 import com.salesforce.op._
 
-// Define features using the OP types based on the data
+// Define features using the TransmogrifAI types based on the data
 val survived = FeatureBuilder.RealNN[Passenger].extract(_.survived.toRealNN).asResponse
 
 val pClass = FeatureBuilder.PickList[Passenger].extract(_.pClass.map(_.toString).toPickList).asPredictor
@@ -115,7 +115,7 @@ The next stage applies another powerful AutoML Estimator — the [SanityChecker]
 val sanityCheck = false
 val finalFeatures = if (sanityCheck) survived.sanityCheck(passengerFeatures) else passengerFeatures
 ```
-Finally, the OPLogisticRegression Estimator is applied to derive a new triplet of Features which are essentially probabilities and predictions returned by the logistic regression algorithm:
+Finally, the OpLogisticRegression Estimator is applied to derive a new triplet of Features which are essentially probabilities and predictions returned by the logistic regression algorithm:
 
 ```scala
 // Define the model we want to use (here a simple logistic regression) and get the resulting output

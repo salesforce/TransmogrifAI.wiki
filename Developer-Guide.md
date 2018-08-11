@@ -9,12 +9,12 @@
   * [RawFeatureFilter](Developer-Guide#rawfeaturefilter)
   * [Model Selector](Developer-Guide#modelselector)
 * [Transformers](Developer-Guide#transformers)
-  * [OP Transformers](Developer-Guide#op-transformers)
+  * [TransmogrifAI Transformers](Developer-Guide#op-transformers)
   * [Writing your own transformer](Developer-Guide#writing-your-own-transformer)
   * [Wrapping a SparkML transformer](Developer-Guide#wrapping-a-sparkml-transformer)
   * [Wrapping a non serializable external library](Developer-Guide#wrapping-a-non-serializable-external-library)
 * [Estimators](Developer-Guide#estimators)
-  * [OP Estimators](Developer-Guide#op-estimators)
+  * [TransmogrifAI Estimators](Developer-Guide#op-estimators)
   * [Writing your own estimator](Developer-Guide#writing-your-own-estimator)
   * [Wrapping a SparkML estimator](Developer-Guide#wrapping-a-sparkml-estimator)
 * [Creating Shortcuts for Transformers and Estimators](Developer-Guide#creating-shortcuts-for-transformers-and-estimators)
@@ -40,7 +40,7 @@
   * [Single Evaluation](Developer-Guide#single-evaluation)
   * [Multiple Evaluation](Developer-Guide#multiple-evaluation)
   * [Creating a custom evaluator](Developer-Guide#creating-a-custom-evaluator)
-* [OP App and OP Runner](Developer-Guide#op-app-and-op-runner)
+* [TransmogrifAI App and TransmogrifAI Runner](Developer-Guide#op-app-and-op-runner)
 * [Parameter Injection Into Workflows and Workflow Runners](Developer-Guide#parameter-injection-into-workflows-and-workflow-runners)
 
 
@@ -75,10 +75,10 @@ private[op] case class Feature[O <: FeatureType]
 
 ### Type Hierarchy and Automatic Feature Engineering 
 
-The FeatureType associated with each  Feature (`Feature[O <: FeatureType]`) must be part of our FeatureType hierarchy. When features are defined with a specific type (e.g. Email rather than Text), that type determines which Stages can be applied to the feature. In addition, OP can use this type information to automatically apply appropriate feature engineering manipulations (e.g. split Emails and pivot out the top K domains). This means that rather than specifying all manipulations necessary for each feature type the user can simply use the `.transmogrify()` method on all input features. Of course specific feature engineering is also possible and can be used in combination with automatic type specific transformations.
+The FeatureType associated with each  Feature (`Feature[O <: FeatureType]`) must be part of our FeatureType hierarchy. When features are defined with a specific type (e.g. Email rather than Text), that type determines which Stages can be applied to the feature. In addition, TransmogrifAI can use this type information to automatically apply appropriate feature engineering manipulations (e.g. split Emails and pivot out the top K domains). This means that rather than specifying all manipulations necessary for each feature type the user can simply use the `.transmogrify()` method on all input features. Of course specific feature engineering is also possible and can be used in combination with automatic type specific transformations.
 
 The FeatureType hierarchy of TransmogrifAI is shown below:
-![OP Type hierarchy](https://github.com/salesforce/TransmogrifAI/raw/master/resources/OP-Type-Hierarchy.png)
+![TransmogrifAI Type hierarchy](https://github.com/salesforce/TransmogrifAI/raw/master/resources/OP-Type-Hierarchy.png)
 
 
 ### Feature Creation
@@ -243,17 +243,17 @@ Once you have specified how the raw features are extracted, you can also specify
 
 Transformers are a Spark ML concept that describes classes which perform a map operation from one or several columns in a dataset to a new column. The important thing to keep in mind about Transformers is that because they are map operations they act only within a row - no information about the contents of other rows can be integrated into transformers directly. If information about the contents of the full column are needed (for instance if you need to know the distribution of a numeric column) you must use an [Estimator](Developer-Guide#estimators) to produce a transformer which contains that information.
 
-### OP Transformers
+### TransmogrifAI Transformers
 
-OP Transformers extend Spark Transformers but are designed to interact with Features rather than DataFrame column names. Rather than directly passing in the data to transform function, the input Feature (or Features) are set using the setInput method and the return Feature (or Features) are obtained using the getOutput method. Both the input and output Features can then be acted on as many times as desired to obtain the final result Features. When a Workflow is called, the data described by the output Feature is materialized by passing the data described by the input Features into the transformer.
+TransmogrifAI Transformers extend Spark Transformers but are designed to interact with Features rather than DataFrame column names. Rather than directly passing in the data to transform function, the input Feature (or Features) are set using the setInput method and the return Feature (or Features) are obtained using the getOutput method. Both the input and output Features can then be acted on as many times as desired to obtain the final result Features. When a Workflow is called, the data described by the output Feature is materialized by passing the data described by the input Features into the transformer.
 
 ### Writing your own transformer
 
-OP Transformers can easily be created by finding the appropriate base class and extending it. The OP Transformer base classes have default implementations for all the book keeping methods associated with Spark and OP. Thus when using OpTranfomer base classes the only things that need to be defined are the name of the operation associated with your Transformer, a default uid function for your transformer,  and the function that maps the input to the output.
+TransmogrifAI Transformers can easily be created by finding the appropriate base class and extending it. The TransmogrifAI Transformer base classes have default implementations for all the book keeping methods associated with Spark and OP. Thus when using OpTranfomer base classes the only things that need to be defined are the name of the operation associated with your Transformer, a default uid function for your transformer,  and the function that maps the input to the output.
 
 **Note that when creating a new stage (Transformer or Estimator) the uid should always be a constructor argument.** If the uid is not a constructor  the stages will not be serialized correctly when models are saved.
 
-OP Transformer base classes are defined by the number of input features and the number of output features. Transformers with a single output feature can take one (UnaryTransformers), two (BinaryTransformers), three (TernaryTransformers), four (QuaternaryTransformers), or a sequence (of a single type - SequenceTransformers) inputs. If multiple outputs are desired multistage Transformers can be used to generate up to three output features.
+TransmogrifAI Transformer base classes are defined by the number of input features and the number of output features. Transformers with a single output feature can take one (UnaryTransformers), two (BinaryTransformers), three (TernaryTransformers), four (QuaternaryTransformers), or a sequence (of a single type - SequenceTransformers) inputs. If multiple outputs are desired multistage Transformers can be used to generate up to three output features.
 
 **Lambda expressions**
 
@@ -333,7 +333,7 @@ class TextTokenizer
 
 **Testing your transformer**
 
-As part of OP Test Kit we provide a handy base class to test transformers: `OpTransformerSpec`. It includes checks that transformer's code & params are serializable, transformer transforms data & schema as expected, as well as metadata checks. Below is example of a transformer test:
+As part of TransmogrifAI Test Kit we provide a handy base class to test transformers: `OpTransformerSpec`. It includes checks that transformer's code & params are serializable, transformer transforms data & schema as expected, as well as metadata checks. Below is example of a transformer test:
 
 ```scala
 @RunWith(classOf[JUnitRunner])
@@ -380,7 +380,7 @@ val normalizedFeature: Feature[OpVector] = wrappedNormalizer
 
 The flow illustrated above  instantiates and configures the transformer we aim to wrap, Normalizer, and then to passes it in as a constructor parameter to an TransmogrifAI transformer wrapper, in this case, OpUnaryTransformerWrapper.
 
-The spark wrappers built into OP allow users to take advantage of any estimator or transformer in Spark ML, whether or not it has been explicitly wrapped for use within OP.
+The spark wrappers built into TransmogrifAI allow users to take advantage of any estimator or transformer in Spark ML, whether or not it has been explicitly wrapped for use within TransmogrifAI.
 
 
 ### Wrapping a non serializable external library
@@ -425,17 +425,17 @@ Alternative solution is to create an instance of the desirable non serializable 
 
 ## Estimators
 
-Within the context of OpWorkflows Estimators and Transformers can be used interchangeably. However, the distinction between the two classes is important to understand for OP developers.
+Within the context of OpWorkflows Estimators and Transformers can be used interchangeably. However, the distinction between the two classes is important to understand for TransmogrifAI developers.
 
 Estimators are a Spark ML concept that describes classes which use information contained in a column or columns to create a Transformer which will perform a map operation on the data. The important distinction between Estimators and Transformers is that Estimators have access to all the information in the columns while transformers only act within a row. For example, if you wish to normalize a numeric column you must first find the distribution of data for that column (using the information in all the rows) using an estimator. That estimator will then produce a transformer which contains the distribution to normalize over and performs a simple map operation on each row.
 
-### OP Estimators
+### TransmogrifAI Estimators
 
-OP Estimators extend Spark Estimators but are designed to interact with Features rather than DataFrame column names. Rather than directly passing in the data to fit function, the input Feature (or Features) are set using the setInput method and the return Feature (or Features) are obtained using the getOutput method. Both the input and output Features can then be acted on as many times as desired to obtain the final result Features. When a Workflow is called, the data described by the output Feature is materialized by passing the data described by the input Features into the fit function and obtaining a Transformer which is then applied to the input data.
+TransmogrifAI Estimators extend Spark Estimators but are designed to interact with Features rather than DataFrame column names. Rather than directly passing in the data to fit function, the input Feature (or Features) are set using the setInput method and the return Feature (or Features) are obtained using the getOutput method. Both the input and output Features can then be acted on as many times as desired to obtain the final result Features. When a Workflow is called, the data described by the output Feature is materialized by passing the data described by the input Features into the fit function and obtaining a Transformer which is then applied to the input data.
 
 ### Writing your own estimator
 
-Like OP Transformers, OP Estimators can be defined by extending appropriate base classes. Again only the name of the operation and `fitFn,` the estimation function, need to be defined. 
+Like TransmogrifAI Transformers, TransmogrifAI Estimators can be defined by extending appropriate base classes. Again only the name of the operation and `fitFn,` the estimation function, need to be defined.
 
 The possible base classes are, `UnaryEstimator` (one input),  `BinaryEstimator` (two inputs), `TernaryEstimator` (three inputs), `QuaternaryEstimator` (four inputs) and `SequenceEstimator` (multiple inputs of the same feature type). MultiStage Estimators can be used to return up to three outputs.
 
@@ -500,7 +500,7 @@ class MinMaxModel(override val uid, val min: Double, val scale: Double)
 
 **Testing your estimator**
 
-As part of OP Test Kit we provide a handy base class to test estimators: `OpEstimatorSpec`. It includes checks that estimator's code & params are serializable, fitted model is of expected type and verifies that the model transforms data & schema as expected, as well as metadata checks. Below is example of an estimator test:
+As part of TransmogrifAI Test Kit we provide a handy base class to test estimators: `OpEstimatorSpec`. It includes checks that estimator's code & params are serializable, fitted model is of expected type and verifies that the model transforms data & schema as expected, as well as metadata checks. Below is example of an estimator test:
 
 ```scala
 @RunWith(classOf[JUnitRunner])
@@ -603,7 +603,7 @@ val nameIdf: Feature[Vector] = name.tokenize().tf().idf()
 val nameIdf: Feature[Vector] = name.tokenize().tfidf(ocFreq)
 ```
 
-Standard stages within OP have shortcuts that can be imported using:
+Standard stages within TransmogrifAI have shortcuts that can be imported using:
 
 ```scala
 import com.salesforce.op._
@@ -623,7 +623,7 @@ When adding shortcuts one should follow the below conventions:
 
 ## Interoperability with SparkML
 
-All OP Stages can be used as spark ML stages by passing a Dataset or DataFrame directly into the `.fit()` or `.transform()` method. The important thing to note when using stages in this manner is that the **names of the input features for the Stage must match the names of the column** you wish to act on.
+All TransmogrifAI Stages can be used as spark ML stages by passing a Dataset or DataFrame directly into the `.fit()` or `.transform()` method. The important thing to note when using stages in this manner is that the **names of the input features for the Stage must match the names of the column** you wish to act on.
 
 
 ## Workflows
@@ -966,7 +966,7 @@ Sometimes it is important to aggreagte feature information after the join has be
 
 ## Evaluators
 
-Like in Spark MLlib, TransmogrifAI comes with a bunch of metrics that can be used to evaluate predictions on data. OP Evaluators can return one or many metrics. User can also create their own evaluators.
+Like in Spark MLlib, TransmogrifAI comes with a bunch of metrics that can be used to evaluate predictions on data. TransmogrifAI Evaluators can return one or many metrics. User can also create their own evaluators.
 
 ### Evaluators Factory
 
@@ -981,7 +981,7 @@ Evaluators are stored in a Factory that contains 3 categories :
 
 ### Single Evaluation
 
-Like in Spark MLib's evaluators, OP evaluators have a `evaluate`  method that returns one metric. As example, let's compute the AUROC of a transformed dataset `transformedData`  with features `label`, `pred`, `rawPred` and `prob` : 
+Like in Spark MLib's evaluators, TransmogrifAI evaluators have a `evaluate`  method that returns one metric. As example, let's compute the AUROC of a transformed dataset `transformedData`  with features `label`, `pred`, `rawPred` and `prob`:
 
 ```scala
 val evaluator = Evaluators.BinaryClassification.auROC().setLabelCol(label).setRawPredictionCol(rawPred)
@@ -990,7 +990,7 @@ val metric = evaluator.evaluate(transformedData)
 
 ### Multiple Evaluation
 
-OP Evaluator can also evaluate multiple metrics using `evaluateAll`. For a Regression prediction : 
+TransmogrifAI Evaluator can also evaluate multiple metrics using `evaluateAll`. For a Regression prediction:
 
 ```scala
 val evaluator = Evaluators.Regression().setLabelCol(label).setPredictionCol(pred)
@@ -1022,7 +1022,7 @@ The method `evaluateFn`  takes a Dataset with columns `(label, rawPrediction, pr
 Base classes `OpEvaluatorBase`, `OpBinaryClassificationEvaluatorBase`,
  `OpMultiClassificationEvaluatorBase` and `OpRegressionEvaluatorBase`  are also available to define custom evaluators.
 
-## OP App and OP Runner
+## TransmogrifAI App and TransmogrifAI Runner
 
 Workflows can be run as spark applications using the `OpAppWithRunner` (or `OpApp`). Extend the `OpAppWithRunner` base class and define your workflow object and the training and testing data readers and then your workflow can be run as a spark app. Command line arguments are then used to specify the type of run you wish to do on the workflow (train, score, generate features, or evaluate).
 
