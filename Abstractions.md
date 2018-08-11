@@ -6,7 +6,7 @@ The primary abstraction introduced in TransmogrifAI is that of a Feature. A Feat
 val name: Feature[Text] = FeatureBuilder.Text[Passenger].extract(_.name.toText).asPredictor
 ```
 
-The above line of code defines a ```Feature``` of type ```Text``` called "name" that is extracted from data of type ```Passenger``` by applying the stated extract method. 
+The above line of code defines a ```Feature``` of type ```Text``` called ```name``` that is extracted from data of type ```Passenger``` by applying the stated extract method. 
 
 One can also define Features that are the result complex time-series aggregates. Take a look at this [example](https://github.com/salesforce/TransmogrifAI/wiki/Example%3A-Time-Series-Aggregates-and-Joins) and this [page](https://github.com/salesforce/TransmogrifAI/wiki/Developer-Guide#aggregate-data-readers) for more advanced reading on FeatureBuilders.
 
