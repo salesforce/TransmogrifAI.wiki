@@ -59,6 +59,6 @@
     * [Single Evaluation](Developer-Guide#single-evaluation)
     * [Multiple Evaluation](Developer-Guide#multiple-evaluation)
     * [Creating a custom evaluator](Developer-Guide#creating-a-custom-evaluator)
-  * [TransmogrifAI App and TransmogrifAI Runner](Developer-Guide#transmogrifai-app-and-op-runner)
+  * [TransmogrifAI App and TransmogrifAI Runner](Developer-Guide#transmogrifai-app-and-runner)
   * [Parameter Injection Into Workflows and Workflow Runners](Developer-Guide#parameter-injection-into-workflows-and-workflow-runners)
 
