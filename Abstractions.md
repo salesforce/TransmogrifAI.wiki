@@ -47,14 +47,15 @@ TransmogrifAI provides an easy way for wrapping all Spark Estimators, and additi
 
 ## Workflows and Readers
 
-Once all the Features and Feature transformations have been defined, actual data can be materialized by adding the Features to a TransmogrifAI Workflow and feeding it a DataReader. In the example below, we would like to materialize ```bucketizedAge``` and ```nameTokens```. So we set these two Features as the result Features for a new workflow:
+Once all the Features and Feature transformations have been defined, actual data can be materialized by adding the desired Features to a TransmogrifAI Workflow and feeding it a DataReader. When the workflow is trained, it infers the entire DAG of Features, Transformers, and Estimators that are needed to materialize the result Features, and then preparing this DAG by passing the data specified by the DataReader through the DAG and fitting all the Estimators in the DAG to Transformers.
+
+In the example below, we would like to materialize ```bucketizedAge``` and ```nameTokens```. So we set these two Features as the result Features for a new Workflow:
 
 ```
 val workflow = new OPWorkflow().setResultFeatures(bucketizedAge, nameTokens).setReader(PassengerReader)
 ```
 
-The PassengerReader is a DataReader that essentially specifies a ```read``` method for the Passenger data. 
-When we train this workflow, it infers the entire DAG of Features, Transformers, and Estimators that are needed to materialized ```bucketizedAge``` and ```nameTokens```. It then prepares this DAG by passing the data specified by PassengerReader through the DAG and fitting all the Estimators to Transformers:
+The PassengerReader is a DataReader that essentially specifies a ```read``` method that can be used for loading the Passenger data. When we train this workflow, it reads the Passenger data and determines the optimal buckets for bucketizing ```age```:
 
 ```
 val workflowModel = workflow.train()
