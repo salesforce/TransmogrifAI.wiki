@@ -30,7 +30,7 @@ val nameTokens = name.tokenize()
 ``` 
 TransmogrifAI provides an easy way for wrapping all Spark Transformers, and additionally provides many Transformers of its own. For more reading about creating new Transformers and shortcuts, follow the links [here](https://github.com/salesforce/TransmogrifAI/wiki/Developer-Guide#transformers) and [here](https://github.com/salesforce/TransmogrifAI/wiki/Developer-Guide#creating-shortcuts-for-transformers-and-estimators).
 
-##3 Estimators
+### Estimators
 
 Estimators specify algorithms that can be applied to one or more Features to produce Transformers that in turn produce new Features. Think of Estimators as learning algorithms, that need to be fit to the data, in order to then be able to transform it. Users of TransmogrifAI do not need to worry about the fitting of algorithms, this happens automatically behind the scenes when a TransmogrifAI workflow is trained. Below we see an example of a use of a bucketizing estimator that determines the buckets that maximize information gain when fit to the data, and then transforms the Feature ```age``` to a new bucketized Feature of type  ```OPVector```:
 
