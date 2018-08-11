@@ -11,9 +11,11 @@ The above lines of code define two ```Features``` of type ```Text``` and ```Real
 
 One can also define Features that are the result of complex time-series aggregates. Take a look at this [example](https://github.com/salesforce/TransmogrifAI/wiki/Example%3A-Time-Series-Aggregates-and-Joins) and this [page](https://github.com/salesforce/TransmogrifAI/wiki/Developer-Guide#aggregate-data-readers) for more advanced reading on FeatureBuilders.
 
-Features can then be manipulated using Transformers and Estimators to produce new Features. 
+Features can then be manipulated using Stages to produce new Features. In TransmogrifAI, as in SparkML, there are two types of Stages -- Transformers and Estimators.
 
-## Transformers
+## Stages
+
+### Transformers
 
 Transformers specify functions for transforming one or more Features to one or more *new* Features. Here is an example of applying a tokenizing Transformer to the ```name``` Feature defined above:
 
@@ -28,7 +30,7 @@ val nameTokens = name.tokenize()
 ``` 
 TransmogrifAI provides an easy way for wrapping all Spark Transformers, and additionally provides many Transformers of its own. For more reading about creating new Transformers and shortcuts, follow the links [here](https://github.com/salesforce/TransmogrifAI/wiki/Developer-Guide#transformers) and [here](https://github.com/salesforce/TransmogrifAI/wiki/Developer-Guide#creating-shortcuts-for-transformers-and-estimators).
 
-## Estimators
+##3 Estimators
 
 Estimators specify algorithms that can be applied to one or more Features to produce Transformers that in turn produce new Features. Think of Estimators as learning algorithms, that need to be fit to the data, in order to then be able to transform it. Users of TransmogrifAI do not need to worry about the fitting of algorithms, this happens automatically behind the scenes when a TransmogrifAI workflow is trained. Below we see an example of a use of a bucketizing estimator that determines the buckets that maximize information gain when fit to the data, and then transforms the Feature ```age``` to a new bucketized Feature of type  ```OPVector```:
 
