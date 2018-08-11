@@ -498,7 +498,7 @@ When adding shortcuts one should follow the below conventions:
 
 ## Customizing AutoML Stages
 
-Each of the special [AutoML Estimators](AutoML-Stages)can be be customized. 
+Each of the special [AutoML Estimators](AutoML-Capabilities) we talked about previously can be be customized. 
 
 #### Transmogrification
 
