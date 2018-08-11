@@ -37,7 +37,7 @@ For advanced users, check out how to [customize default parameters](Developer-Gu
 
 #### RawFeatureFilter
 
-One of the fundamental assumptions of machine learning is that the data you are using to train your model reflects the data that you wish to score. In real world, this assumption is often not true. TransmogrifAI has an optional stage after data reading that allows to to check that your features do not violate this assumption and remove any features that do. This stage is called the [RawFeatureFilter](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/filters/RawFeatureFilter.scala), and to use it you call the method `withRawFeatureFilter(Option(trainReader), Option(scoreReader),...)` on your [Workflows](Developer-Guide#workflows). This method takes the training and scoring data readers as inputs.
+One of the fundamental assumptions of machine learning is that the data you are using to train your model reflects the data that you wish to score. In the real world, this assumption is often not true. TransmogrifAI has an optional stage after data reading that allows you to check that your features do not violate this assumption and remove any features that do. This stage is called the [RawFeatureFilter](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/filters/RawFeatureFilter.scala), and to use it you call the method `withRawFeatureFilter(Option(trainReader), Option(scoreReader),...)` on your [Workflows](Developer-Guide#workflows). This method takes the training and scoring data readers as inputs.
 
 ```scala
 // Add raw feature filter estimator
@@ -47,7 +47,7 @@ val workflow =
       .withRawFeatureFilter(Option(trainReader), Option(scoreReader), None)
 ```
 
-It will load the training and scoring data and exclude individual features based on fill rate, retaliative fill rate between training ans scoring, or differences in the distribution of data between training and scoring. This stage can eliminate many issues, such as leakage of information that is only filled out after the label and changes in data collection practices, before they effect your model.
+It will load the training and scoring data and exclude individual features based on fill rate, relative fill rates between training and scoring, or differences in the distribution of data between training and scoring. This stage can eliminate many issues, such as leakage of information that is only filled out after the label and changes in data collection practices, before they affect your model.
 
 For advanced users, check out how to set [optional parameters](Developer-Guide#rawfeaturefilter) for when to exclude features.
 
