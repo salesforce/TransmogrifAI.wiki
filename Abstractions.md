@@ -20,7 +20,7 @@ Transformers specify functions for transforming one or more Features in your dat
 val tokens = new TextTokenizer[Text]().setAutoDetectLanguage(true).setInput(name).getOutput()
 ```
 
-Here the output ```tokens``` is a Feature of type ```TextList```. Because Features are strongly typed, it is also possible to create shortcuts for these Transformers and create a Feature operation syntax. The above line could alternatively have been written as:
+Here the output ```tokens``` is a new Feature of type ```TextList```. Because Features are strongly typed, it is also possible to create shortcuts for these Transformers and create a Feature operation syntax. The above line could alternatively have been written as:
 
 ```
 val tokens = name.tokenize()
