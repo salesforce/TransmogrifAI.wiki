@@ -18,13 +18,13 @@ Features can then be manipulated using Transformers and Estimators to produce ne
 Transformers specify functions for transforming one or more Features to one or more *new* Features. Here is an example of applying a tokenizing Transformer to the ```name``` Feature defined above:
 
 ```scala
-val tokens = new TextTokenizer[Text]().setAutoDetectLanguage(true).setInput(name).getOutput()
+val nameTokens = new TextTokenizer[Text]().setAutoDetectLanguage(true).setInput(name).getOutput()
 ```
 
 Here the output ```tokens``` is a new Feature of type ```TextList```. Because Features are strongly typed, it is also possible to create shortcuts for these Transformers and create a Feature operation syntax. The above line could alternatively have been written as:
 
 ```scala
-val tokens = name.tokenize()
+val nameTokens = name.tokenize()
 ``` 
 TransmogrifAI provides an easy way for wrapping all Spark Transformers, and additionally provides many Transformers of its own. For more reading about creating new Transformers and shortcuts, follow the links [here](https://github.com/salesforce/TransmogrifAI/wiki/Developer-Guide#transformers) and [here](https://github.com/salesforce/TransmogrifAI/wiki/Developer-Guide#creating-shortcuts-for-transformers-and-estimators).
 
@@ -41,7 +41,32 @@ Similar to Transformers above, one can easily create shortcuts for Estimators, a
 ```scala
 val bucketizedAge = age.autoBucketize(label = label)
 ```
-TransmogrifAI provides an easy way for wrapping all Spark Estimators, and additionally provides many Estimators of its own. For more reading about creating new Estimators follow the link [here](https://github.com/salesforce/TransmogrifAI/wiki/Developer-Guide#estimators)
+TransmogrifAI provides an easy way for wrapping all Spark Estimators, and additionally provides many Estimators of its own. For more reading about creating new Estimators follow the link [here](https://github.com/salesforce/TransmogrifAI/wiki/Developer-Guide#estimators).
 
-## Workflows
+## Workflows and Readers
+
+Once all the Features and Feature transformations have been defined, actual data can be materialized by adding the Features to a TransmogrifAI Workflow and feeding it a DataReader. In the example below, we would like to materialize ```bucketizedAge``` and ```nameTokens```. So we set these two Features as the result Features for a new workflow:
+
+```
+val workflow = new OPWorkflow().setResultFeatures(bucketizedAge, nameTokens).setReader(PassengerReader)
+```
+
+The PassengerReader is a DataReader that essentially specifies a ```read``` method for the Passenger data. 
+When we train this workflow, it infers the entire DAG of Features, Transformers, and Estimators that are needed to materialized ```bucketizedAge``` and ```nameTokens```. It then prepares this DAG by passing the data specified by PassengerReader through the DAG and fitting all the Estimators to Transformers:
+
+```
+val workflowModel = workflow.train()
+```
+
+The workflowModel now has a prepped DAG of Transformers that can be applied to any data of type Passesenger to transform it and materialize the result Features by calling the ```score``` method:
+
+```
+val dataFrame = workflowModel.setReader(OtherPassengerReader).score()
+```
+
+WorkflowModels can be saved and loaded. For more advanced reading on topics like stacking workflows, aggregate DataReaders for time-series data, or joins for DataReaders, follow our links to [Workflows](https://github.com/salesforce/TransmogrifAI/wiki/Developer-Guide#workflows) and [Readers](https://github.com/salesforce/TransmogrifAI/wiki/Developer-Guide#datareaders).
+
+
+
+
 
