@@ -9,7 +9,7 @@
 * Alternative Ways of Running
   * [Running from spark-shell](Running-Optimus-Prime-from-spark-shell)
   * [Optional: Bootstrap Your First Project](Bootstrap-Your-First-Project)
-* [Overview and Abstractions](Overview-and-Abstractions)
+* [Abstractions](Abstractions)
 * [AutoML Capabilities](AutoML-Capabilities)
   * [Transmogrifier](AutoML-Capabilities#vectorizers-and-transmogrification)
   * [Feature Validation](AutoML-Capabilities#feature-validation)
