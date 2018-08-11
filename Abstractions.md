@@ -51,7 +51,7 @@ TransmogrifAI provides an easy way for wrapping all Spark Estimators, and additi
 
 ## Workflows and Readers
 
-Once all the Features and Feature transformations have been defined, actual data can be materialized by adding the desired Features to a TransmogrifAI Workflow and feeding it a DataReader. When the workflow is trained, it infers the entire DAG of Features, Transformers, and Estimators that are needed to materialize the result Features. It then prepares this DAG by passing the data specified by the DataReader through the DAG and fitting all the intermediate Estimators in the DAG to Transformers.
+Once all the Features and Feature transformations have been defined, actual data can be materialized by adding the desired Features to a TransmogrifAI Workflow and feeding it a DataReader. When the Workflow is trained, it infers the entire DAG of Features, Transformers, and Estimators that are needed to materialize the result Features. It then prepares this DAG by passing the data specified by the DataReader through the DAG and fitting all the intermediate Estimators in the DAG to Transformers.
 
 In the example below, we would like to materialize ```bucketizedAge``` and ```nameTokens```. So we set these two Features as the result Features for a new Workflow:
 
@@ -65,7 +65,7 @@ The PassengerReader is a DataReader that essentially specifies a ```read``` meth
 val workflowModel = workflow.train()
 ```
 
-The workflowModel now has a prepped DAG of Transformers. By calling the ```score``` method on the workflowModel, we can now transform any data of type Passenger to a DataFrame containing two columns for ```bucketizedAge``` and ```nameTokens``` 
+The workflowModel now has a prepped DAG of Transformers. By calling the ```score``` method on the workflowModel, we can transform any data of type Passenger to a DataFrame with two columns for ```bucketizedAge``` and ```nameTokens``` 
 
 ```
 val dataFrame = workflowModel.setReader(OtherPassengerReader).score()
