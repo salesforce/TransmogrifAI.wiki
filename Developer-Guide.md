@@ -9,7 +9,7 @@
   * [RawFeatureFilter](Developer-Guide#rawfeaturefilter)
   * [Model Selector](Developer-Guide#modelselector)
 * [Transformers](Developer-Guide#transformers)
-  * [OP transformers](Developer-Guide#op-transformers)
+  * [OP Transformers](Developer-Guide#op-transformers)
   * [Writing your own transformer](Developer-Guide#writing-your-own-transformer)
   * [Wrapping a SparkML transformer](Developer-Guide#wrapping-a-sparkml-transformer)
   * [Wrapping a non serializable external library](Developer-Guide#wrapping-a-non-serializable-external-library)
