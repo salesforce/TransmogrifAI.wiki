@@ -524,14 +524,14 @@ val checkedFeatures = new SanityChecker()
       .setInput(label, features) // survived: response, passengerFeatures: transformed predictor features 
       .getOutput()
 ```
-After the Sanity Checker has been fitted, one can access the metadata 
+After the Sanity Checker has been fitted, one can access the metadata which summarizes the information used for feature selection.
 
 ```scala
 val metadata = fittedWorkflow.getOriginStageOf(checkedFeatures).getMetadata()
 
 ```
 
-The metadata contains a summary of the sanity checker and can be cast into a [case class](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/stages/impl/preparators/SanityCheckerMetadata.scala#L74) containing this info for easy use:
+The metadata contains a summary of the sanity checker run and can be cast into a [case class](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/stages/impl/preparators/SanityCheckerMetadata.scala#L74) containing this info for easy use:
 
 ```scala
 val summaryData = SanityCheckerSummary.fromMetadata(metadata.getSummaryMetadata())
@@ -555,43 +555,36 @@ The summary is composed as follows :
     - “featuresIn” (Array[String]) : name of feature columns with non Nan correlations
 * "correlationsWLabelIsNaN" (Array[String]) : names of the features that have a correlation of Nan with label column
 
-Here is an example how some of that information can be surfaced.
-```scala
-// Print all the features dropped by the sanity checker
-println(summaryData.dropped.toString())
-
-// Print all the features and their correlations with the label
-val Correlations(featuresIn, values) = summaryData.correlationsWLabel
-featuresIn.zip(values).foreach{case (name, value) => println(s"Feature: $name && Correlation: $value")}
-```
-
-In order to relate the statistics summary to the original parent features simply drop the first element of the stat (which corresponds to the label info) and zip it with the input column metadata. Similarly the input feature information can be used to get the history of dropped features using a filter on names:
-
-```scala
-val columnInfo = sanityCheckerModel.getInputSchema().toOpVectorMetadata(features.name)
-val columnsWithMean = summary.featuresStatistics.mean.tail.zip(columnInfo)
-
-val droppedNames = summary.dropped.toSet
-val columnsDroppedInfo = columnInfo.filter(c => droppedNames.contains(c.makeColName()))
+In order to relate the statistics summary from sanity checker to the original parent features it is best to use the `workflowModel.modelInsights(feature)` [method](Developer-Guide#extracting-modelinsights-from-a-fitted-workflow). This will output all the information gathered during workflow fitting formatted so that all feature statistics are grouped by the raw parent feature.
 
 ```
 #### RawFeatureFilter
 
-[RawFeatureFilter](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/filters/RawFeatureFilter.scala) is an optional stage that would ensure that the data distribution between the training and scoring set is similar. [Workflows](Developer-Guide#workflows) has `withRawFeatureFilter(Option(trainReader), Option(scoreReader),...)` method which enables this.
+[RawFeatureFilter](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/filters/RawFeatureFilter.scala) is an optional stage that would ensure that the data distribution between the training and scoring set is similar. [Workflows](Developer-Guide#workflows) has `withRawFeatureFilter(Option(trainReader), Option(scoreReader),...)` method which enables this. When the scoring reader is specified both the `readerParams` and the `alternateReaderParams` in the [OpParams](https://github.com/salesforce/op/blob/master/features/src/main/scala/com/salesforce/op/OpParams.scala) passed into the Workflow need contain paths for the data. You will need to set the score data path in the `alternateReaderParams`.  
 
-Apart from the training and scoring readers, you can set optional parameters for when to exclude features.
-This can be achieved by specifying the data path in the [OpParams](https://github.com/salesforce/op/blob/master/features/src/main/scala/com/salesforce/op/OpParams.scala) passed into the Workflow. You will need to set the score data path in the `alternateReaderParams`.  
+If only the training reader is specified the features will be checked for fill rates and correlation of filled values with the label. When both the training and scoring readers are specified the relationship between the two data sets is additionally checked for each raw feature and features which deviate beyond the specified acceptable range will be excluded from the workflow. The exclusion criteria have defaults, however you can set optional parameters for when to exclude features.
 
 ```scala
 // Add raw feature filter estimator
-val workflow =
-   new OpWorkflow()
-      .setResultFeatures(survived, rawPrediction, prob, prediction)
-      .withRawFeatureFilter(Option(trainReader), Option(scoreReader), None)
+val workflow = new OpWorkflow().setResultFeatures(survived, rawPrediction, prob, prediction)
+      .withRawFeatureFilter(
+        trainingReader: Option[Reader[T]] = Option(trainReader),
+        scoringReader: Option[Reader[T]] = Option(scoringReader),
+        bins: Int = 100, // optional param
+        minFillRate: Double = 0.001, // optional param
+        maxFillDifference: Double = 0.90, // optional param
+        maxFillRatioDiff: Double = 20.0, // optional param
+        maxJSDivergence: Double = 0.90, // optional param
+        maxCorrelation: Double = 0.95, // optional param
+        correlationType: CorrelationType = CorrelationType.Pearson, // optional param
+        protectedFeatures: Array[OPFeature] = Array.empty // optional param
+      )
 ```
+
+
 #### ModelSelector
 
-It is possible to set CrossValidation parameters such as the number of folds  or the evaluation metric (`AUROC` or `AUPR`) :
+It is possible to set validation parameters such as the number of folds  or the evaluation metric (`AUROC` or `AUPR`) :
 
 ```scala
 val modelSelector = BinaryClassificationModelSelector
@@ -747,7 +740,7 @@ Once you have fit your Workflow you often wish to examine the results of the fit
 
 The first is the `.summary()` (or `summaryJson()`) method that pulls all [metadata](Developer-Guide#metadata) generated by the stages in the workflow into a string (or JSON) for consumption.
 
-The second mechanism is the `modelInsights(feature)` method. This method take the feeature you which to get a model history for (necessary since multiple models can be run in the same workflow) and extracts as much information as possible about the modeling process for that feature, returning a [ModelInsights](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/ModelInsights.scala) object. This method traces the history of the input feature (which should be the output of the model of interest) to find the last ModelSelector stage aplied and the last SanityChecker stage applied to the feature vector that went into creating the model output feature. It collects the metadata from all of the stages and the feature vector to create a summary of all of the information collected in these stages and groups the information so that all feature information can be traced to the raw input features used in modeling. It also contains the training parameters and stage parameters used in training for reference across runs.
+The second mechanism is the `modelInsights(feature)` method. This method take the feature you which to get a model history for (necessary since multiple models can be run in the same workflow) and extracts as much information as possible about the modeling process for that feature, returning a [ModelInsights](https://github.com/salesforce/TransmogrifAI/blob/master/core/src/main/scala/com/salesforce/op/ModelInsights.scala) object. This method traces the history of the input feature (which should be the output of the model of interest) to find the last ModelSelector stage aplied and the last SanityChecker stage applied to the feature vector that went into creating the model output feature. It collects the metadata from all of the stages and the feature vector to create a summary of all of the information collected in these stages and groups the information so that all feature information can be traced to the raw input features used in modeling. It also contains the training parameters and stage parameters used in training for reference across runs.
 
 ### Extracting a Particular Stage from a Fitted Workflow
 
