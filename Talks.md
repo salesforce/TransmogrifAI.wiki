@@ -8,7 +8,7 @@
 * [Low Touch Machine Learning](https://www.youtube.com/watch?v=PKTvo9X9Sjg), Leah McGuire, Spark Summit
 * [Fantastic ML apps and how to build them](https://www.youtube.com/watch?v=J5YNiaZbUJI), Matthew Tovbin, Scale By The Bay, [Slides](https://www.slideshare.net/MatthewTovbin/fantastic-ml-apps-and-how-to-build-them)
 ## 2016
-* [Optimus Prime](https://www.youtube.com/watch?v=zd9DKjvcRzc), Shubha Nabar, Scala By The Bay
+* [Metadata Science: When the world's data scientists are not enough](https://www.youtube.com/watch?v=zd9DKjvcRzc), Shubha Nabar, Scala By The Bay
 * [Doubt Truth to be a Liar: Non Triviality of Type Safety for Machine Learning](https://www.youtube.com/watch?v=FfpSyXTx0uo), Matthew Tovbin, Scala By The Bay / Scala Days, [Slides](https://www.slideshare.net/MatthewTovbin/doubt-truth-to-be-a-liar-non-triviality-of-type-safety-for-machine-learning)
 
 
