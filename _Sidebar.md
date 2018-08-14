@@ -7,7 +7,7 @@
   * [Aggregations and Joins](Example%3A-Time-Series-Aggregates-and-Joins)
   * [Conditional Aggregation](Example%3A-Conditional-Aggregation)
 * Alternative Ways of Running
-  * [Running from spark-shell](Running-Optimus-Prime-from-spark-shell)
+  * [Running from spark-shell](Running-TransmogrifAI-from-spark-shell)
   * [Optional: Bootstrap Your First Project](Bootstrap-Your-First-Project)
 * [Abstractions](Abstractions)
   * [Features](Abstractions#features)
