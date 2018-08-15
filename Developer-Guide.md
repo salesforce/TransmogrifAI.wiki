@@ -517,7 +517,7 @@ You can override defaults in the sanity checker params like so:
 // Add sanity checker estimator
 
 val checkedFeatures = new SanityChecker()
-      .setMaxCorrelation(.99)
+      .setMaxCorrelation(0.99)
       .setMinVariance(0.00001)
       .setCheckSample(1.0)
       .setRemoveBadFeatures(true)
@@ -568,16 +568,17 @@ If only the training reader is specified the features will be checked for fill r
 // Add raw feature filter estimator
 val workflow = new OpWorkflow().setResultFeatures(survived, rawPrediction, prob, prediction)
       .withRawFeatureFilter(
-        trainingReader: Option[Reader[T]] = Option(trainReader),
-        scoringReader: Option[Reader[T]] = Option(scoringReader),
-        bins: Int = 100, // optional param
-        minFillRate: Double = 0.001, // optional param
-        maxFillDifference: Double = 0.90, // optional param
-        maxFillRatioDiff: Double = 20.0, // optional param
-        maxJSDivergence: Double = 0.90, // optional param
-        maxCorrelation: Double = 0.95, // optional param
-        correlationType: CorrelationType = CorrelationType.Pearson, // optional param
-        protectedFeatures: Array[OPFeature] = Array.empty // optional param
+        trainingReader = Option(trainReader),
+        scoringReader = Option(scoringReader),
+        // optional params below:
+        bins = 100,
+        minFillRate = 0.001,
+        maxFillDifference = 0.90,
+        maxFillRatioDiff = 20.0,
+        maxJSDivergence = 0.90,
+        maxCorrelation = 0.95,
+        correlationType = CorrelationType.Pearson,
+        protectedFeatures = Array.empty[OPFeature]
       )
 ```
 
