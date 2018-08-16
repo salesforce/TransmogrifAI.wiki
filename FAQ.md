@@ -32,19 +32,19 @@ Look at the [AutoML Capabilities](AutoML-Capabilities) section for a complete li
 ## 5) What imports do I need for TransmogrifAI to work?
 
 ```scala
-// All the TransmogrifAI functionality: feature types, feature builders, feature dsl, readers, aggregators etc.
+// TransmogrifAI functionality: feature types, feature builders, feature dsl, readers, aggregators etc.
 import com.salesforce.op._
-import com.salesforce.op.readers._
+import com.salesforce.op.aggregators._
 import com.salesforce.op.features._
 import com.salesforce.op.features.types._
-import com.salesforce.op.aggregators._
+import com.salesforce.op.readers._
 
-// Optional - Spark type enrichments as follows
+// Spark enrichments (optional)
 import com.salesforce.op.utils.spark.RichDataset._
 import com.salesforce.op.utils.spark.RichRDD._
+import com.salesforce.op.utils.spark.RichRow._
 import com.salesforce.op.utils.spark.RichMetadata._
 import com.salesforce.op.utils.spark.RichStructType._
-// etc.
 ```
 
 ## 6) I don't need joins or aggregations in my data preparation why can't I just use Spark to load my data and pass it into a Workflow?
