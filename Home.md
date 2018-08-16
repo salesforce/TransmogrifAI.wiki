@@ -5,8 +5,6 @@ TransmogrifAI is an **AutoML** library written in Scala that runs on top of Spar
 Use TransmogrifAI if you need a machine learning library to:
 * Rapidly train good quality machine learnt models with **minimal hand tuning**
 * Build modular, reusable, strongly typed machine learning workflows
-
-TransmogrifAI is compatible with Spark 2.2.x and Scala 2.11.x.
  
 ----
 
