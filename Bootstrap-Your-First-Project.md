@@ -8,8 +8,7 @@ git clone https://github.com/salesforce/TransmogrifAI.git
 ```
 Checkout the latest release (in this example 0.3.4):
 ```bash
-cd ./TransmogrifAI
-git checkout 0.3.4
+cd ./TransmogrifAI && git checkout 0.3.4
 ```
 Build the TransmogrifAI CLI by running:
 ```bash
