@@ -6,7 +6,7 @@ Clone the TransmogrifAI repo:
 ```bash
 git clone https://github.com/salesforce/TransmogrifAI.git
 ```
-Checkout the latest release (in this example 0.3.4):
+Checkout the latest release branch (in this example `0.3.4`):
 ```bash
 cd ./TransmogrifAI
 git checkout 0.3.4
