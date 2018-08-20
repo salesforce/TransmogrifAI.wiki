@@ -6,11 +6,13 @@ Clone the TransmogrifAI repo:
 ```bash
 git clone https://github.com/salesforce/TransmogrifAI.git
 ```
-
-Build the TransmogrifAI CLI by running:
+Checkout the latest release (in this example 0.3.4):
 ```bash
 cd ./TransmogrifAI
 git checkout 0.3.4
+```
+Build the TransmogrifAI CLI by running:
+```bash
 ./gradlew cli:shadowJar
 alias transmogrifai="java -cp `pwd`/cli/build/libs/\* com.salesforce.op.cli.CLI"
 ```
