@@ -24,7 +24,7 @@ transmogrifai gen --input `pwd`/test-data/PassengerDataAll.csv \
 
 If you run this command more than once, two important command line arguments will be useful:
 - `--overwrite` will allow to overwrite an existing project; if not specified, the generator will fail
-- `--answers answers file` will provide answers to the questions that the generator asks.
+- `--answers <answers_file>` will provide answers to the questions that the generator asks.
 
 e.g.
 ```
