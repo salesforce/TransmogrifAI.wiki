@@ -9,7 +9,9 @@ git clone https://github.com/salesforce/TransmogrifAI.git
 
 Build the TransmogrifAI CLI by running:
 ```bash
-cd ./TransmogrifAI && ./gradlew cli:shadowJar
+cd ./TransmogrifAI
+git checkout 0.3.4
+./gradlew cli:shadowJar
 alias transmogrifai="java -cp `pwd`/cli/build/libs/\* com.salesforce.op.cli.CLI"
 ```
 Finally generate your Titanic model project (follow the instructions on screen):
