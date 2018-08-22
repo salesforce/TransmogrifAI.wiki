@@ -45,6 +45,7 @@ def runner(opParams: OpParams): OpWorkflowRunner =
 You can run the code using the following commands for train, score and evaluate:
 ```
 cd helloworld
+./gradlew compileTestScala installDist
 ```
 **Train**
 ```bash
